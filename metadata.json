@@ -1,0 +1,6 @@
+{
+  "name": "FUSIONIFY · Fuse Ideas. Build Progress.",
+  "description": "FUSIONIFY (PT FUSIONIFY DIGITAL STORE) adalah perusahaan software dan teknologi asal Bogor yang membangun produk digital, platform, bot, otomasi, dan integrasi AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
+  <defs>
+    <linearGradient id="lp-bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1769D2"/>
+      <stop offset="100%" stop-color="#0B2850"/>
+    </linearGradient>
+    <filter id="lp-shadow" x="44" y="28" width="1512" height="848" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#04152E" flood-opacity="0.38"/>
+    </filter>
+    <filter id="lp-card-shadow" x="770" y="170" width="710" height="330" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0B2850" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Primary Blue Backdrop -->
+  <rect width="1600" height="900" fill="url(#lp-bg)"/>
+
+  <!-- Clean White Browser Window -->
+  <g filter="url(#lp-shadow)">
+    <rect x="70" y="48" width="1460" height="804" rx="22" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Minimalist Landing Page Header -->
+  <line x1="126" y1="154" x2="1474" y2="154" stroke="#EEF2F7" stroke-width="1.5"/>
+  <rect x="126" y="84" width="38" height="38" rx="10" fill="#1769D2"/>
+  <path d="M137 103H153M145 95V111" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="176" y="110" fill="#101D33" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="800">FlowSuite</text>
+
+  <!-- Single High-Intent Header CTA -->
+  <rect x="1282" y="82" width="192" height="44" rx="22" fill="#1769D2"/>
+  <text x="1378" y="110" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700">Mulai Gratis</text>
+
+  <!-- Asymmetric Hero Split -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="126" y="188" width="234" height="32" rx="16" fill="#EAF3FF"/>
+    <text x="243" y="209" text-anchor="middle" fill="#1769D2" font-size="14" font-weight="700">RILIS TERBARU · VERSI 3.0</text>
+
+    <text x="126" y="274" fill="#101D33" font-size="46" font-weight="800">Ubah Pengunjung Jadi</text>
+    <text x="126" y="326" fill="#1769D2" font-size="46" font-weight="800">Pelanggan Lebih Cepat.</text>
+
+    <text x="126" y="370" fill="#64748B" font-size="19" font-weight="500">Halaman penawaran terarah dengan formulir instan dan pelacakan</text>
+    <text x="126" y="397" fill="#64748B" font-size="19" font-weight="500">konversi real-time untuk kampanye produk Anda.</text>
+
+    <!-- Focal Primary Blue CTA -->
+    <rect x="126" y="424" width="248" height="54" rx="12" fill="#1769D2"/>
+    <text x="250" y="458" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">Coba Gratis 14 Hari →</text>
+
+    <rect x="390" y="424" width="176" height="54" rx="12" fill="#EAF3FF"/>
+    <text x="478" y="458" text-anchor="middle" fill="#1769D2" font-size="17" font-weight="700">Jadwalkan Demo</text>
+  </g>
+
+  <!-- Right Product App Mockup Card -->
+  <g filter="url(#lp-card-shadow)">
+    <rect x="794" y="184" width="680" height="296" rx="18" fill="#EAF3FF" stroke="#CBE0FB" stroke-width="2"/>
+  </g>
+  <rect x="818" y="206" width="632" height="252" rx="14" fill="#FFFFFF" stroke="#D5E4F7" stroke-width="1.5"/>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <!-- App Mockup Header -->
+    <text x="844" y="242" fill="#101D33" font-size="19" font-weight="800">Kampanye Peluncuran Produk</text>
+    <rect x="1286" y="218" width="142" height="32" rx="16" fill="#EAF3FF"/>
+    <text x="1357" y="239" text-anchor="middle" fill="#1769D2" font-size="14" font-weight="700">+42% Konversi</text>
+
+    <!-- App Conversion Curve Area -->
+    <rect x="844" y="264" width="380" height="170" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="866" y="294" fill="#64748B" font-size="14" font-weight="600">Leads Masuk (7 Hari)</text>
+    <text x="866" y="330" fill="#0B2850" font-size="30" font-weight="800">1.428</text>
+    <path d="M866 408 C918 398 948 370 1002 366 C1054 362 1086 322 1142 308 C1172 300 1190 290 1204 282 L1204 418 L866 418 Z" fill="#EAF3FF"/>
+    <path d="M866 408 C918 398 948 370 1002 366 C1054 362 1086 322 1142 308 C1172 300 1190 290 1204 282" stroke="#1769D2" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="1204" cy="282" r="6" fill="#48B8F2" stroke="#FFFFFF" stroke-width="2.5"/>
+
+    <!-- Right Checklist Column in App Preview -->
+    <rect x="1240" y="264" width="188" height="170" rx="12" fill="#101D33"/>
+    <text x="1258" y="294" fill="#48B8F2" font-size="13" font-weight="700">FUNNEL AKTIF</text>
+    <text x="1258" y="330" fill="#FFFFFF" font-size="15" font-weight="700">✓ Formulir Cepat</text>
+    <text x="1258" y="362" fill="#FFFFFF" font-size="15" font-weight="700">✓ A/B Headline</text>
+    <text x="1258" y="394" fill="#FFFFFF" font-size="15" font-weight="700">✓ Sinkron WhatsApp</text>
+  </g>
+
+  <!-- Social Proof Bar -->
+  <rect x="126" y="502" width="1348" height="54" rx="12" fill="#F8FAFC" stroke="#EEF2F7" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="156" y="535" fill="#64748B" font-size="15" font-weight="600">Dipercaya oleh tim pemasaran:</text>
+    <text x="480" y="536" fill="#101D33" font-size="20" font-weight="800" letter-spacing="0.03em">NUSACLOUD</text>
+    <text x="720" y="536" fill="#64748B" font-size="20" font-weight="800" letter-spacing="0.03em">KAWANKERJA</text>
+    <text x="980" y="536" fill="#101D33" font-size="20" font-weight="800" letter-spacing="0.03em">PRIMALAB</text>
+    <text x="1210" y="536" fill="#64748B" font-size="20" font-weight="800" letter-spacing="0.03em">ARTHAPAY</text>
+  </g>
+
+  <!-- 3 Feature Cards -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="126" y="576" width="434" height="122" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="150" y="600" width="40" height="40" rx="10" fill="#EAF3FF"/>
+    <path d="M164 620L170 626L179 615" stroke="#1769D2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="206" y="616" fill="#101D33" font-size="19" font-weight="800">Rilis Kampanye 5 Menit</text>
+    <text x="206" y="644" fill="#64748B" font-size="15">Struktur halaman siap pakai untuk promosi</text>
+    <text x="206" y="666" fill="#64748B" font-size="15">produk baru maupun event.</text>
+
+    <rect x="583" y="576" width="434" height="122" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="607" y="600" width="40" height="40" rx="10" fill="#EAF3FF"/>
+    <path d="M619 628V618M627 628V612M635 628V621" stroke="#1769D2" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="663" y="616" fill="#101D33" font-size="19" font-weight="800">Terukur &amp; Cepat</text>
+    <text x="663" y="644" fill="#64748B" font-size="15">Kecepatan muat di bawah 1 detik untuk</text>
+    <text x="663" y="666" fill="#64748B" font-size="15">menjaga fokus calon pembeli.</text>
+
+    <rect x="1040" y="576" width="434" height="122" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="1064" y="600" width="40" height="40" rx="10" fill="#EAF3FF"/>
+    <circle cx="1084" cy="620" r="9" stroke="#1769D2" stroke-width="2.5"/>
+    <text x="1120" y="616" fill="#101D33" font-size="19" font-weight="800">Integrasi WhatsApp</text>
+    <text x="1120" y="644" fill="#64748B" font-size="15">Setiap klik tombol CTA terhubung rapi</text>
+    <text x="1120" y="666" fill="#64748B" font-size="15">ke tim penjualan Anda.</text>
+  </g>
+
+  <!-- Bottom Pricing Bar -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="126" y="716" width="434" height="106" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="154" y="754" fill="#64748B" font-size="15" font-weight="700">PAKET STARTER</text>
+    <text x="154" y="794" fill="#101D33" font-size="28" font-weight="800">Rp 199rb <tspan font-size="16" font-weight="600" fill="#64748B">/ bln</tspan></text>
+    <rect x="424" y="749" width="112" height="38" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="480" y="773" text-anchor="middle" fill="#101D33" font-size="14" font-weight="700">Pilih Paket</text>
+
+    <rect x="583" y="716" width="434" height="106" rx="14" fill="#1769D2"/>
+    <text x="611" y="754" fill="#CBE2FF" font-size="15" font-weight="700">GROWTH · TERPOPULER</text>
+    <text x="611" y="794" fill="#FFFFFF" font-size="28" font-weight="800">Rp 499rb <tspan font-size="16" font-weight="600" fill="#CBE2FF">/ bln</tspan></text>
+    <rect x="874" y="749" width="119" height="38" rx="9" fill="#FFFFFF"/>
+    <text x="933" y="773" text-anchor="middle" fill="#1769D2" font-size="14" font-weight="800">Mulai Sekarang</text>
+
+    <rect x="1040" y="716" width="434" height="106" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="1068" y="754" fill="#64748B" font-size="15" font-weight="700">ENTERPRISE</text>
+    <text x="1068" y="794" fill="#101D33" font-size="28" font-weight="800">Custom <tspan font-size="16" font-weight="600" fill="#64748B">/ sesuai skala</tspan></text>
+    <rect x="1338" y="749" width="112" height="38" rx="9" fill="#0B2850"/>
+    <text x="1394" y="773" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Hubungi Tim</text>
+  </g>
+</svg>

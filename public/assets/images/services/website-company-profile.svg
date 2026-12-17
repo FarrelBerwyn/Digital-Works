@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
+  <defs>
+    <linearGradient id="cp-bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAF3FF"/>
+      <stop offset="100%" stop-color="#DCEAFF"/>
+    </linearGradient>
+    <linearGradient id="cp-sky" x1="820" y1="204" x2="1460" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7E9FF"/>
+      <stop offset="55%" stop-color="#EAF3FF"/>
+      <stop offset="100%" stop-color="#CBE2FF"/>
+    </linearGradient>
+    <linearGradient id="cp-tower-front" x1="1040" y1="230" x2="1280" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1769D2"/>
+      <stop offset="100%" stop-color="#0B2850"/>
+    </linearGradient>
+    <linearGradient id="cp-tower-glass" x1="900" y1="260" x2="1120" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48B8F2"/>
+      <stop offset="100%" stop-color="#1769D2"/>
+    </linearGradient>
+    <clipPath id="cp-photo-clip">
+      <rect x="824" y="204" width="636" height="338" rx="16"/>
+    </clipPath>
+    <filter id="cp-shadow" x="40" y="28" width="1520" height="850" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#0B2850" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Canvas -->
+  <rect width="1600" height="900" fill="url(#cp-bg)"/>
+
+  <!-- Browser Window -->
+  <g filter="url(#cp-shadow)">
+    <rect x="70" y="48" width="1460" height="804" rx="22" fill="#FFFFFF" stroke="#D5E2F2" stroke-width="2"/>
+  </g>
+
+  <!-- Browser Chrome -->
+  <path d="M70 70C70 57.8497 79.8497 48 92 48H1508C1520.15 48 1530 57.8497 1530 70V104H70V70Z" fill="#F8FAFC"/>
+  <line x1="70" y1="104" x2="1530" y2="104" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="110" cy="76" r="7" fill="#CBD5E1"/>
+  <circle cx="134" cy="76" r="7" fill="#CBD5E1"/>
+  <circle cx="158" cy="76" r="7" fill="#CBD5E1"/>
+  <rect x="590" y="61" width="420" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="800" y="81" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600">arcakonsultan.co.id</text>
+
+  <!-- Website Header -->
+  <rect x="70" y="104" width="1460" height="74" fill="#FFFFFF"/>
+  <line x1="136" y1="178" x2="1464" y2="178" stroke="#EEF2F7" stroke-width="1.5"/>
+
+  <!-- Brand Mark -->
+  <rect x="136" y="123" width="36" height="36" rx="9" fill="#0B2850"/>
+  <path d="M145 149L154 132L163 149H158L154 141L150 149H145Z" fill="#FFFFFF"/>
+  <rect x="150" y="145" width="8" height="4" rx="1" fill="#48B8F2"/>
+  <text x="184" y="147" fill="#101D33" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800" letter-spacing="0.02em">ARCA GROUP</text>
+
+  <!-- Top Navigation: Home, About, Services, Projects, Contact -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600">
+    <text x="640" y="147" fill="#1769D2" font-weight="700">Home</text>
+    <rect x="640" y="156" width="52" height="3" rx="1.5" fill="#1769D2"/>
+    <text x="735" y="147" fill="#64748B">About</text>
+    <text x="830" y="147" fill="#64748B">Services</text>
+    <text x="945" y="147" fill="#64748B">Projects</text>
+    <text x="1060" y="147" fill="#64748B">Contact</text>
+  </g>
+
+  <!-- Header Right CTA -->
+  <rect x="1294" y="120" width="170" height="42" rx="10" fill="#1769D2"/>
+  <text x="1379" y="147" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700">Konsultasi</text>
+
+  <!-- Hero Section Left Copy -->
+  <rect x="136" y="214" width="238" height="32" rx="8" fill="#EAF3FF"/>
+  <text x="255" y="235" text-anchor="middle" fill="#1769D2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" letter-spacing="0.06em">MITRA KORPORASI SEJAK 2014</text>
+
+  <text x="136" y="302" fill="#0B2850" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="800">Membangun Fondasi</text>
+  <text x="136" y="354" fill="#0B2850" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="800">Bisnis Masa Depan.</text>
+
+  <text x="136" y="396" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="500">Pendampingan strategis, rekayasa proyek, dan manajemen aset</text>
+  <text x="136" y="423" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="500">korporasi terpadu di Indonesia dengan standar tata kelola global.</text>
+
+  <!-- Hero Primary & Secondary CTAs -->
+  <rect x="136" y="452" width="218" height="48" rx="10" fill="#1769D2"/>
+  <text x="245" y="482" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700">Tentang Perusahaan</text>
+
+  <rect x="370" y="452" width="166" height="48" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="453" y="482" text-anchor="middle" fill="#101D33" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700">Portofolio</text>
+
+  <!-- Compact Corporate Stats Strip inside Hero -->
+  <line x1="136" y1="524" x2="770" y2="524" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="136" y="556" fill="#0B2850" font-size="24" font-weight="800">12+ Tahun</text>
+    <text x="275" y="555" fill="#64748B" font-size="15" font-weight="600">Pengalaman</text>
+    <circle cx="388" cy="550" r="3" fill="#CBD5E1"/>
+    <text x="408" y="556" fill="#0B2850" font-size="24" font-weight="800">140+</text>
+    <text x="480" y="555" fill="#64748B" font-size="15" font-weight="600">Proyek</text>
+    <circle cx="556" cy="550" r="3" fill="#CBD5E1"/>
+    <text x="576" y="556" fill="#1769D2" font-size="24" font-weight="800">99%</text>
+    <text x="640" y="555" fill="#64748B" font-size="15" font-weight="600">Kepuasan Klien</text>
+  </g>
+
+  <!-- Hero Right: Architectural Office Tower Illustration (Clean Editorial Business Photo Feel) -->
+  <g clip-path="url(#cp-photo-clip)">
+    <rect x="824" y="204" width="636" height="338" fill="url(#cp-sky)"/>
+
+    <!-- Subtle Daylight Haze & Clouds -->
+    <ellipse cx="940" cy="272" rx="150" ry="38" fill="#FFFFFF" opacity="0.55"/>
+    <ellipse cx="1360" cy="245" rx="130" ry="32" fill="#FFFFFF" opacity="0.45"/>
+
+    <!-- Background Secondary Office Building (Left) -->
+    <polygon points="866,542 866,315 1005,285 1005,542" fill="#BDD8FA"/>
+    <polygon points="1005,285 1068,308 1068,542 1005,542" fill="#9EC3F2"/>
+    <g stroke="#EAF3FF" stroke-width="2" opacity="0.8">
+      <line x1="895" y1="312" x2="895" y2="542"/>
+      <line x1="930" y1="305" x2="930" y2="542"/>
+      <line x1="966" y1="297" x2="966" y2="542"/>
+      <line x1="866" y1="360" x2="1005" y2="335"/>
+      <line x1="866" y1="408" x2="1005" y2="386"/>
+      <line x1="866" y1="456" x2="1005" y2="438"/>
+    </g>
+
+    <!-- Background Tower (Right) -->
+    <polygon points="1280,542 1280,295 1408,266 1408,542" fill="#A8CCFA"/>
+    <polygon points="1408,266 1460,286 1460,542 1408,542" fill="#89B5EF"/>
+    <g stroke="#EAF3FF" stroke-width="2" opacity="0.7">
+      <line x1="1312" y1="290" x2="1312" y2="542"/>
+      <line x1="1344" y1="283" x2="1344" y2="542"/>
+      <line x1="1376" y1="275" x2="1376" y2="542"/>
+      <line x1="1280" y1="344" x2="1408" y2="318"/>
+      <line x1="1280" y1="396" x2="1408" y2="374"/>
+      <line x1="1280" y1="448" x2="1408" y2="430"/>
+    </g>
+
+    <!-- Main Center Glass Corporate Tower -->
+    <polygon points="1032,542 1032,232 1184,210 1184,542" fill="url(#cp-tower-glass)"/>
+    <polygon points="1184,210 1326,248 1326,542 1184,542" fill="url(#cp-tower-front)"/>
+
+    <!-- Glass Curtain Wall Vertical & Horizontal Mullions -->
+    <g stroke="#FFFFFF" stroke-width="2.5" opacity="0.28">
+      <line x1="1070" y1="227" x2="1070" y2="542"/>
+      <line x1="1108" y1="221" x2="1108" y2="542"/>
+      <line x1="1146" y1="215" x2="1146" y2="542"/>
+      <line x1="1220" y1="221" x2="1220" y2="542"/>
+      <line x1="1256" y1="230" x2="1256" y2="542"/>
+      <line x1="1291" y1="239" x2="1291" y2="542"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="2" opacity="0.24">
+      <line x1="1032" y1="268" x2="1184" y2="250"/>
+      <line x1="1184" y1="250" x2="1326" y2="284"/>
+      <line x1="1032" y1="312" x2="1184" y2="296"/>
+      <line x1="1184" y1="296" x2="1326" y2="328"/>
+      <line x1="1032" y1="356" x2="1184" y2="342"/>
+      <line x1="1184" y1="342" x2="1326" y2="372"/>
+      <line x1="1032" y1="400" x2="1184" y2="388"/>
+      <line x1="1184" y1="388" x2="1326" y2="416"/>
+      <line x1="1032" y1="444" x2="1184" y2="434"/>
+      <line x1="1184" y1="434" x2="1326" y2="460"/>
+    </g>
+
+    <!-- Diagonal Sunlight Specular Reflection -->
+    <polygon points="1032,276 1184,230 1184,324 1032,374" fill="#FFFFFF" opacity="0.16"/>
+    <polygon points="1032,396 1184,348 1184,376 1032,424" fill="#FFFFFF" opacity="0.10"/>
+
+    <!-- Corporate Lobby Atrium Canopy & Plaza Base -->
+    <rect x="976" y="486" width="380" height="56" fill="#0B2850"/>
+    <rect x="1086" y="498" width="176" height="44" fill="#48B8F2" opacity="0.28"/>
+    <rect x="1086" y="494" width="176" height="6" fill="#EAF3FF"/>
+    <rect x="824" y="528" width="636" height="14" fill="#101D33"/>
+
+    <!-- Floating Corporate Verification Card -->
+    <rect x="850" y="446" width="234" height="68" rx="12" fill="#FFFFFF" opacity="0.96"/>
+    <circle cx="884" cy="480" r="16" fill="#EAF3FF"/>
+    <path d="M877 480L882 485L892 475" stroke="#1769D2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="912" y="476" fill="#0B2850" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="800">ISO 9001:2015</text>
+    <text x="912" y="497" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Standar Mutu Korporasi</text>
+  </g>
+  <rect x="824" y="204" width="636" height="338" rx="16" stroke="#D5E2F2" stroke-width="2"/>
+
+  <!-- Bottom 3 Corporate Service Cards -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <!-- Card 1 -->
+    <rect x="136" y="592" width="422" height="224" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="166" y="620" width="48" height="48" rx="12" fill="#EAF3FF"/>
+    <rect x="179" y="633" width="22" height="22" rx="4" stroke="#1769D2" stroke-width="2.5"/>
+    <line x1="185" y1="644" x2="195" y2="644" stroke="#1769D2" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="166" y="704" fill="#101D33" font-size="22" font-weight="800">Konsultasi Strategis</text>
+    <text x="166" y="736" fill="#64748B" font-size="16" font-weight="500">Perencanaan ekspansi, struktur bisnis,</text>
+    <text x="166" y="760" fill="#64748B" font-size="16" font-weight="500">dan transformasi operasional.</text>
+    <text x="166" y="794" fill="#1769D2" font-size="15" font-weight="700">Selengkapnya →</text>
+
+    <!-- Card 2 -->
+    <rect x="589" y="592" width="422" height="224" rx="14" fill="#FFFFFF" stroke="#D5E2F2" stroke-width="2"/>
+    <rect x="619" y="620" width="48" height="48" rx="12" fill="#1769D2"/>
+    <path d="M634 652V638M643 652V632M652 652V643" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <text x="619" y="704" fill="#101D33" font-size="22" font-weight="800">Manajemen Proyek</text>
+    <text x="619" y="736" fill="#64748B" font-size="16" font-weight="500">Eksekusi terukur dengan pengawasan</text>
+    <text x="619" y="760" fill="#64748B" font-size="16" font-weight="500">kualitas dan ketepatan jadwal.</text>
+    <text x="619" y="794" fill="#1769D2" font-size="15" font-weight="700">Selengkapnya →</text>
+
+    <!-- Card 3 -->
+    <rect x="1042" y="592" width="422" height="224" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="1072" y="620" width="48" height="48" rx="12" fill="#EAF3FF"/>
+    <circle cx="1096" cy="644" r="11" stroke="#1769D2" stroke-width="2.5"/>
+    <path d="M1092 644L1095 647L1101 641" stroke="#1769D2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1072" y="704" fill="#101D33" font-size="22" font-weight="800">Kemitraan Terpadu</text>
+    <text x="1072" y="736" fill="#64748B" font-size="16" font-weight="500">Kolaborasi jangka panjang bersama</text>
+    <text x="1072" y="760" fill="#64748B" font-size="16" font-weight="500">mitra industri dan institusi nasional.</text>
+    <text x="1072" y="794" fill="#1769D2" font-size="15" font-weight="700">Selengkapnya →</text>
+  </g>
+
+  <!-- Subtle Corporate Portfolio & Contact Strip -->
+  <line x1="136" y1="826" x2="1464" y2="826" stroke="#EEF2F7" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#64748B">
+    <text x="136" y="843">Portofolio Klien Terpilih: Energi · Infrastruktur · Finansial · Manufaktur</text>
+    <text x="1464" y="843" text-anchor="end" fill="#0B2850" font-weight="700">Jakarta Selatan  ·  halo@arcakonsultan.co.id  ·  (021) 550-8812</text>
+  </g>
+</svg>
