@@ -6873,3 +6873,10 @@ html.reveal-ready .footer [data-reveal] { opacity: 1; transform: none; }
   /* wave keeps its proportions on tall screens instead of being squeezed */
   .hero .wipe svg.shore-svg { width: max(100%, 92svh); margin-left: calc(50% - max(50%, 46svh)); }
 }
+@media (max-width: 767px) {
+  /* menu open: close button stays exactly where the menu icon was */
+  .nav.menu-open .brand { position: absolute; opacity: 0; pointer-events: none; }
+  .nav.menu-open .nav-tools { margin-left: auto; }
+  /* solusi follows the "Yuk, kenalan" line without a long blank scroll */
+  #solusi { margin-top: -380px !important; }
+}

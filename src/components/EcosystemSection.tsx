@@ -148,10 +148,22 @@ const InteractiveOrbitSection: React.FC<InteractiveOrbitProps> = ({
     }
   };
 
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+
   const getBasePct = (angleDeg: number) => {
     const rad = (angleDeg * Math.PI) / 180;
+    // on phones the pills are wide relative to the ring: spread the lower pair apart
+    const spread = narrow && Math.sin(rad) > 0.6 ? 1.4 : 1;
     return {
-      left: 50 + Math.cos(rad) * 41,
+      left: 50 + Math.cos(rad) * 41 * spread,
       top: 50 + Math.sin(rad) * 41,
     };
   };
