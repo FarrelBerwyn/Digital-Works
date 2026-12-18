@@ -61,8 +61,14 @@ export const PixelHalo: React.FC<PixelHaloProps> = ({
       canvas.style.width = `${w + pad * 2}px`;
       canvas.style.height = `${h + pad * 2}px`;
     };
+    let visible = false;
     resize();
-    const ro = new ResizeObserver(resize);
+    // keep only a 1×1 bitmap until the effect is about to be seen
+    canvas.width = 1;
+    canvas.height = 1;
+    const ro = new ResizeObserver(() => {
+      if (visible) resize();
+    });
     ro.observe(host);
 
     // Point + outward normal at arc length s along a rounded-rect outline.
@@ -90,13 +96,17 @@ export const PixelHalo: React.FC<PixelHaloProps> = ({
       }
     };
 
-    let visible = false;
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       const was = visible;
       visible = e.isIntersecting;
+      if (visible && !was) resize();
+      else if (!visible && was) {
+        canvas.width = 1;
+        canvas.height = 1;
+      }
       if (visible && !was) raf = requestAnimationFrame(frame);
-    });
+    }, { rootMargin: '200px 0px' });
     io.observe(canvas);
 
     const cell = 3;

@@ -362,7 +362,11 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
 
             {/* Pinned content layer: stays until the footer scrolls in */}
             {layer && (
-              <div ref={layerRef} className={`prs-layer${nightOp > 0.45 ? ' is-night' : ''}`}>
+              <div
+                ref={layerRef}
+                className={`prs-layer${nightOp > 0.45 ? ' is-night' : ''}`}
+                style={{ transform: `translate3d(0, ${((0.5 - p) * 14).toFixed(2)}vh, 0)` }}
+              >
                 {layer}
               </div>
             )}

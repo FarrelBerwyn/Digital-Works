@@ -60,22 +60,32 @@ export const LaptopPixelTrail: React.FC = () => {
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
     };
+    let visible = false;
     resize();
-    const ro = new ResizeObserver(resize);
+    // keep only a 1×1 bitmap until the effect is about to be seen
+    canvas.width = 1;
+    canvas.height = 1;
+    const ro = new ResizeObserver(() => {
+      if (visible) resize();
+    });
     ro.observe(canvas);
 
     const sparks: Spark[] = [];
-    let visible = false;
     let raf = 0;
     let prev = performance.now();
     const io = new IntersectionObserver(([e]) => {
       const was = visible;
       visible = e.isIntersecting;
+      if (visible && !was) resize();
+      else if (!visible && was) {
+        canvas.width = 1;
+        canvas.height = 1;
+      }
       if (visible && !was) {
         prev = performance.now();
         raf = requestAnimationFrame(frame);
       }
-    });
+    }, { rootMargin: '200px 0px' });
     io.observe(canvas);
 
     const frame = (now: number) => {

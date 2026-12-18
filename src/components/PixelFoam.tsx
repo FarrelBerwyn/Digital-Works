@@ -83,37 +83,58 @@ export const PixelFoam: React.FC<PixelFoamProps> = ({
     let scrollVel = 0;
 
     const sample = (path: SVGPathElement) => {
+      // getPointAtLength is O(path) per call, so keep the count modest and
+      // derive tangents from neighbouring samples instead of extra lookups.
       const L = path.getTotalLength();
-      // ~1 sample per 4 local units, capped
-      const n = Math.min(3200, Math.max(80, Math.round(L / 3)));
-      const out: Sample[] = [];
+      const n = Math.min(720, Math.max(80, Math.round(L / 6)));
       const { edgeFilter: f } = opts.current;
+      const pts: { x: number; y: number }[] = [];
+      for (let i = 0; i <= n; i++) {
+        const p = path.getPointAtLength((i / n) * L);
+        pts.push({ x: p.x, y: p.y });
+      }
+      const out: Sample[] = [];
+      let flip = 1;
       for (let i = 0; i < n; i++) {
-        const l = (i / n) * L;
-        const p = path.getPointAtLength(l);
+        const p = pts[i];
         if (f && !f(p.x, p.y)) continue;
-        const q = path.getPointAtLength(Math.min(L, l + 1));
-        let tx = q.x - p.x;
-        let ty = q.y - p.y;
-        const tl = Math.hypot(tx, ty) || 1;
-        tx /= tl;
-        ty /= tl;
-        let nx = -ty;
-        let ny = tx;
-        // Point the normal out of the fill.
-        try {
-          const probe = new DOMPoint(p.x + nx * 3, p.y + ny * 3);
-          if (path.isPointInFill(probe)) {
-            nx = -nx;
-            ny = -ny;
+        const q = pts[i + 1];
+        const tl = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+        let nx = -(q.y - p.y) / tl;
+        let ny = (q.x - p.x) / tl;
+        // which side is outside only changes slowly: probe the fill every few samples
+        if (i % 8 === 0) {
+          try {
+            flip = path.isPointInFill(new DOMPoint(p.x + nx * 3, p.y + ny * 3)) ? -1 : 1;
+          } catch {
+            flip = 1;
           }
-        } catch {
-          /* older engines: keep the default side */
         }
+        nx *= flip;
+        ny *= flip;
         out.push({ x: p.x, y: p.y, nx, ny });
       }
       samples = out;
       sampledFor = path;
+    };
+
+    // Sample the path while the browser is idle, long before the wave scrolls
+    // into view, so the first visible frame never pays for it.
+    type IdleWin = Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const w = window as IdleWin;
+    const idleSample = () => {
+      const path = pathRef.current;
+      if (path && sampledFor !== path) sample(path);
+    };
+    let idleId = 0;
+    const scheduleSample = () => {
+      if (idleId) return;
+      idleId = w.requestIdleCallback
+        ? w.requestIdleCallback(idleSample, { timeout: 400 })
+        : window.setTimeout(idleSample, 50);
     };
 
     const resize = () => {
@@ -124,8 +145,14 @@ export const PixelFoam: React.FC<PixelFoamProps> = ({
       canvas.width = Math.max(1, Math.round(W * dpr));
       canvas.height = Math.max(1, Math.round(H * dpr));
     };
+    let visible = false;
     resize();
-    const ro = new ResizeObserver(resize);
+    // keep only a 1×1 bitmap until the effect is about to be seen
+    canvas.width = 1;
+    canvas.height = 1;
+    const ro = new ResizeObserver(() => {
+      if (visible) resize();
+    });
     ro.observe(canvas);
 
     const onScroll = () => {
@@ -135,17 +162,24 @@ export const PixelFoam: React.FC<PixelFoamProps> = ({
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    let visible = false;
     let raf = 0;
     let prev = performance.now();
     const io = new IntersectionObserver(([e]) => {
       const was = visible;
       visible = e.isIntersecting;
       if (visible && !was) {
+        resize();
+        scheduleSample();
+      }
+      else if (!visible && was) {
+        canvas.width = 1;
+        canvas.height = 1;
+      }
+      if (visible && !was) {
         prev = performance.now();
         raf = requestAnimationFrame(frame);
       }
-    });
+    }, { rootMargin: '700px 0px' });
     io.observe(canvas);
 
     const frame = (now: number) => {
@@ -257,6 +291,8 @@ export const PixelFoam: React.FC<PixelFoamProps> = ({
     };
 
     return () => {
+      if (w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
       visible = false;
       cancelAnimationFrame(raf);
       io.disconnect();

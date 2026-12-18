@@ -6779,3 +6779,13 @@ html.reveal-ready .footer [data-reveal] { opacity: 1; transform: none; }
 
 /* toast: simple status dot instead of the mascot */
 .toast .toast-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: #1fb36b; box-shadow: 0 0 0 4px #1fb36b33; }
+
+/* dusk: shorter pin so "Mari bekerja sama" never feels stuck; the layer drifts with the scroll */
+@media (width >= 900px) { .dusk { height: 200vh; } }
+.dusk .prs-layer { will-change: transform; }
+
+/* contact: copy button stays beside the email / number instead of wrapping below */
+.cd-row { flex-wrap: nowrap; }
+.cd-row .cd-link { min-width: 0; }
+.cd-row .cd-link span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(calc(18 * var(--u)), 1.9vw, calc(26 * var(--u))); }
+.cd-row .cd-copy { flex-shrink: 0; }
