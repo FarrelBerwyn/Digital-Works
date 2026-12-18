@@ -6844,3 +6844,32 @@ html.reveal-ready .footer [data-reveal] { opacity: 1; transform: none; }
 @media (max-width: 767px) {
   .hero h1 .l2 { font-size: min(0.74em, 8.1vw); margin-top: 4px; }
 }
+
+/* ===================== MOBILE PASS 2 ===================== */
+@media (max-width: 767px) {
+  /* menu open: sound + language appear left of the close button */
+  .nav.menu-open .nav-tools .sound-btn { display: grid !important; place-items: center; }
+  .nav.menu-open .brand { opacity: 0; pointer-events: none; }
+  .nav.menu-open .nav-tools .lang { display: inline-flex !important; align-items: center; }
+  /* solusi + layanan: big titles, short descriptions */
+  .sol-card h3 { font-size: 20px; line-height: 1.1; }
+  .sol-card p { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .service-card-body h3 { font-size: 19px; line-height: 1.12; }
+  .service-card-body p { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* keunggulan: breathing room at the edges */
+  .orbit { width: calc(100% - 64px); margin-inline: auto; }
+
+  /* kawal sampai jadi: readable PRD text */
+  .prs-code pre { font-size: 3.4cqw; line-height: 1.45; }
+  .prs-code .meta { display: none; }
+
+  /* kontak: section flows in the page so the chat is never cut */
+  .dusk .prs-layer > .sec { position: relative !important; inset: auto !important; overflow: visible !important; height: auto !important; }
+  .dusk .scene { overflow: visible; overflow-x: clip; }
+  .dusk { overflow-x: clip; }
+}
+@media (max-width: 767px) {
+  /* wave keeps its proportions on tall screens instead of being squeezed */
+  .hero .wipe svg.shore-svg { width: max(100%, 92svh); margin-left: calc(50% - max(50%, 46svh)); }
+}

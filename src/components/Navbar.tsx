@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className={`nav ${scrolled ? 'scrolled' : ''} ${hidden ? 'hide' : ''}`}>
+      <header className={`nav ${scrolled ? 'scrolled' : ''} ${hidden && !drawerOpen ? 'hide' : ''} ${drawerOpen ? 'menu-open' : ''}`}>
         <a
           className="brand"
           href={lang === 'en' ? '/en/' : '/'}
@@ -177,8 +177,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Menu"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-              <path className="l1" d="M4 8h16" />
-              <path className="l2" d="M4 16h10" />
+              {drawerOpen ? (
+                <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+              ) : (
+                <>
+                  <path className="l1" d="M4 8h16" />
+                  <path className="l2" d="M4 16h10" />
+                </>
+              )}
             </svg>
           </button>
         </div>
@@ -229,27 +235,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           </li>
         </ul>
-        <div className="drawer-tools">
-          <button
-            type="button"
-            className={`drawer-chip${soundOn ? ' on' : ''}`}
-            aria-pressed={soundOn}
-            onClick={onToggleSound}
-          >
-            {soundOn ? (lang === 'en' ? 'Sound on' : 'Suara aktif') : lang === 'en' ? 'Sound off' : 'Suara mati'}
-          </button>
-          <button
-            type="button"
-            className="drawer-chip"
-            onClick={() => {
-              sfx.play('tick');
-              onToggleLang();
-            }}
-            aria-label={t.nav.langSwitchLabel}
-          >
-            <b className={lang === 'id' ? 'on' : ''}>ID</b> / <b className={lang === 'en' ? 'on' : ''}>EN</b>
-          </button>
-        </div>
       </div>
     </>
   );

@@ -100,7 +100,8 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
 
   useEffect(() => {
     if (isMobileRef.current) {
-      setFill(0.5 / PROCESS_STEPS.length);
+      setFill(0);
+      setActiveProcess(0);
       return;
     }
     const onScroll = () => {
