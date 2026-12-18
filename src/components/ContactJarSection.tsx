@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Lang, MascotMood, UI_COPY } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
-import { MascotHead } from './MascotSvg';
+import { BrandMark } from './SealDefs';
 import { IkonExternal } from './SealDefs';
 
 interface ContactJarSectionProps {
@@ -35,6 +35,7 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
   // Live Bogor Time (WIB / Asia/Jakarta)
   const [bogorTime, setBogorTime] = useState('--:--');
   const [copied, setCopied] = useState(false);
+  const [copiedWa, setCopiedWa] = useState(false);
 
   useEffect(() => {
     const updateClock = () => {
@@ -62,10 +63,10 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@fusionify.id');
+      await navigator.clipboard.writeText('digitalworks@bikinvideo.com');
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = 'hello@fusionify.id';
+      ta.value = 'digitalworks@bikinvideo.com';
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
@@ -77,7 +78,24 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
     window.setTimeout(() => setCopied(false), 2000);
   };
 
-  // FUSIONIFY BOT interactive state
+  const handleCopyWa = async () => {
+    try {
+      await navigator.clipboard.writeText('+62 821-9900-4882');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = '+62 821-9900-4882';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    sfx.play('plop');
+    setCopiedWa(true);
+    onToast(lang === 'en' ? 'WhatsApp number copied!' : 'Nomor WhatsApp disalin!');
+    window.setTimeout(() => setCopiedWa(false), 2000);
+  };
+
+  // Digital Works Assistant interactive state
   type ChatStep = 'topic' | 'name' | 'msg' | 'ready' | 'done';
   const [chatStep, setChatStep] = useState<ChatStep>('topic');
   const [typing, setTyping] = useState(false);
@@ -183,9 +201,9 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
   };
 
   const compiledBody = `${t.contact.bot.hello} ${userName}.\n${t.contact.bot.need}: ${topic}\n\n${userMsg}`;
-  const waHref = `https://wa.me/6283111380628?text=${encodeURIComponent(compiledBody)}`;
+  const waHref = `https://wa.me/6282199004882?text=${encodeURIComponent(compiledBody)}`;
   const mailSubject = `[Digital Works Studio] ${topic} — ${userName}`;
-  const mailHref = `mailto:hello@fusionify.id?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(compiledBody)}`;
+  const mailHref = `mailto:digitalworks@bikinvideo.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(compiledBody)}`;
 
   // 2D Physics Sticker Jar
   const boxRef = useRef<HTMLDivElement>(null);
@@ -433,9 +451,9 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
                     <path d="m4 7 8 6 8-6" />
                   </svg>
                 </div>
-                <a className="cd-link" href="mailto:hello@fusionify.id">
+                <a className="cd-link" href="mailto:digitalworks@bikinvideo.com">
                   <small>Email</small>
-                  <span>hello@fusionify.id</span>
+                  <span>digitalworks@bikinvideo.com</span>
                 </a>
                 <button
                   type="button"
@@ -459,13 +477,24 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
                 </div>
                 <a
                   className="cd-link"
-                  href="https://wa.me/6283111380628"
+                  href="https://wa.me/6282199004882"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <small>WhatsApp</small>
-                  <span>+62 831-1138-0628</span>
+                  <span>+62 821-9900-4882</span>
                 </a>
+                <button
+                  type="button"
+                  className={`cd-copy ${copiedWa ? 'done' : ''}`}
+                  onClick={handleCopyWa}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  {t.contact.copy}
+                </button>
               </div>
 
               <div className="contact-meta">
@@ -491,7 +520,7 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
           <div className="chat" aria-label={t.contact.botTitle} data-reveal="card">
             <div className="chat-top">
               <div className="chat-avatar">
-                <MascotHead mood="happy" className="w-full h-full" />
+                <BrandMark className="w-full h-full" />
               </div>
               <div>
                 <b>{t.contact.botTitle}</b>
@@ -503,7 +532,7 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
               {messages.map((m) =>
                 m.sender === 'sticker' ? (
                   <div key={m.id} className="msg sticker">
-                    <MascotHead mood={m.mood || 'wink'} className="w-full h-auto" />
+                    <BrandMark className="w-10 h-10" />
                   </div>
                 ) : (
                   <div key={m.id} className={`msg ${m.sender}`}>
@@ -576,43 +605,6 @@ export const ContactJarSection: React.FC<ContactJarSectionProps> = ({ lang, onTo
           </div>
         </div>
 
-        <div className="jar" data-reveal="visual">
-          <div className="jar-head">
-            <p className="jar-hint">{t.contact.jarHint}</p>
-            <button
-              type="button"
-              className="btn jar-add"
-              onClick={() => spawnSticker()}
-            >
-              {t.contact.jarAdd}
-            </button>
-          </div>
-
-          <div
-            className="jar-box"
-            ref={boxRef}
-            onClick={handleBoxClick}
-            role="application"
-            aria-label={t.contact.jarHint}
-          >
-            {stickerList.map((st) => (
-              <div
-                key={st.id}
-                ref={(el) => {
-                  if (el) stickerElsRef.current.set(st.id, el);
-                  else stickerElsRef.current.delete(st.id);
-                }}
-                className={`jar-sticker ${heldId === st.id ? 'held' : ''}`}
-                onPointerDown={(e) => handleStickerPointerDown(st.id, e)}
-                onPointerMove={(e) => handleStickerPointerMove(st.id, e)}
-                onPointerUp={() => handleStickerPointerUp(st.id)}
-                onPointerCancel={() => handleStickerPointerUp(st.id)}
-              >
-                <MascotHead mood={st.mood} className="w-full h-full drop-shadow-sm" />
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

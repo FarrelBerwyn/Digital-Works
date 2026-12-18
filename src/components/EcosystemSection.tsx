@@ -1,4 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { PixelHalo } from './PixelHalo';
+
+const PICK_PIXELS = ['#ffffff', '#fff4cf', '#ffe9a8', '#ffd166', '#cfe6ff', '#8cc2f5'];
 import {
   ADVANTAGE_NODES,
   DIGITAL_SOLUTION_NODES,
@@ -68,7 +71,7 @@ const InteractiveOrbitSection: React.FC<InteractiveOrbitProps> = ({
 
   const selectNode = (id: string) => {
     if (id === activeId) return;
-    sfx.play('plop');
+    sfx.play('pixel');
     setActiveId(id);
   };
 
@@ -223,7 +226,10 @@ const InteractiveOrbitSection: React.FC<InteractiveOrbitProps> = ({
                   onPointerUp={() => handlePointerUp(node.id)}
                   onPointerCancel={() => handlePointerUp(node.id)}
                 >
-                  <span className="pill">{node.name}</span>
+                  <span className="pill">
+                    {node.name}
+                    {activeId === node.id && <PixelHalo palette={PICK_PIXELS} pad={30} reach={20} />}
+                  </span>
                 </button>
               );
             })}

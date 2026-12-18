@@ -183,8 +183,8 @@ export const WEBSITE_SERVICES: ServiceCatalogItem[] = [
         en: 'CORPORATE WEBSITE · BUSINESS IDENTITY',
       },
       seoTitle: {
-        id: 'Website Profil Perusahaan · DigitalWork Studio (FUSIONIFY)',
-        en: 'Company Profile Website · DigitalWork Studio (FUSIONIFY)',
+        id: 'Website Profil Perusahaan · DigitalWork Studio (Digital Works)',
+        en: 'Company Profile Website · DigitalWork Studio (Digital Works)',
       },
       seoDescription: {
         id: 'Jasa pembuatan Website Profil Perusahaan profesional untuk memperkuat kredibilitas, menampilkan layanan, portofolio, dan kontak resmi bisnis Anda.',
@@ -306,8 +306,8 @@ export const WEBSITE_SERVICES: ServiceCatalogItem[] = [
         en: 'BUSINESS PRESENCE · DIGITAL FRONTDOOR',
       },
       seoTitle: {
-        id: 'Website Bisnis · DigitalWork Studio (FUSIONIFY)',
-        en: 'Business Website · DigitalWork Studio (FUSIONIFY)',
+        id: 'Website Bisnis · DigitalWork Studio (Digital Works)',
+        en: 'Business Website · DigitalWork Studio (Digital Works)',
       },
       seoDescription: {
         id: 'Bangun Website Bisnis informatif yang memudahkan pelanggan menemukan usaha, memahami layanan, melihat jam operasional, dan menghubungi tim Anda.',
@@ -429,8 +429,8 @@ export const WEBSITE_SERVICES: ServiceCatalogItem[] = [
         en: 'CAMPAIGN PAGE · CONVERSION FOCUSED',
       },
       seoTitle: {
-        id: 'Landing Page · DigitalWork Studio (FUSIONIFY)',
-        en: 'Landing Page · DigitalWork Studio (FUSIONIFY)',
+        id: 'Landing Page · DigitalWork Studio (Digital Works)',
+        en: 'Landing Page · DigitalWork Studio (Digital Works)',
       },
       seoDescription: {
         id: 'Desain dan bangun Landing Page terarah untuk peluncuran produk, iklan berbayar, dan kampanye pemasaran dengan fokus konversi.',
@@ -552,8 +552,8 @@ export const WEBSITE_SERVICES: ServiceCatalogItem[] = [
         en: 'DIGITAL COMMERCE · DIRECT STOREFRONT',
       },
       seoTitle: {
-        id: 'Online Store & E-Commerce · DigitalWork Studio (FUSIONIFY)',
-        en: 'Online Store & E-Commerce · DigitalWork Studio (FUSIONIFY)',
+        id: 'Online Store & E-Commerce · DigitalWork Studio (Digital Works)',
+        en: 'Online Store & E-Commerce · DigitalWork Studio (Digital Works)',
       },
       seoDescription: {
         id: 'Bangun website Online Store & E-Commerce milik sendiri untuk menjual produk langsung, mengelola katalog dan pesanan, serta memperkuat kepemilikan brand.',
@@ -682,8 +682,8 @@ export const WEBSITE_SERVICES: ServiceCatalogItem[] = [
         en: 'CUSTOM PLATFORM · TAILORED ARCHITECTURE',
       },
       seoTitle: {
-        id: 'Custom Website & Marketplace · DigitalWork Studio (FUSIONIFY)',
-        en: 'Custom Website & Marketplace · DigitalWork Studio (FUSIONIFY)',
+        id: 'Custom Website & Marketplace · DigitalWork Studio (Digital Works)',
+        en: 'Custom Website & Marketplace · DigitalWork Studio (Digital Works)',
       },
       seoDescription: {
         id: 'Pengembangan Custom Website, Dashboard Operasional, dan Sistem Marketplace Multi-Vendor yang dibangun khusus mengikuti alur bisnis Anda.',
@@ -798,8 +798,8 @@ export const WEBSITE_SERVICES: ServiceCatalogItem[] = [
         en: 'OPTIMIZATION · REDESIGN & SUPPORT',
       },
       seoTitle: {
-        id: 'Website Revamp & Maintenance · DigitalWork Studio (FUSIONIFY)',
-        en: 'Website Revamp & Maintenance · DigitalWork Studio (FUSIONIFY)',
+        id: 'Website Revamp & Maintenance · DigitalWork Studio (Digital Works)',
+        en: 'Website Revamp & Maintenance · DigitalWork Studio (Digital Works)',
       },
       seoDescription: {
         id: 'Layanan Website Revamp & Maintenance untuk memodernisasi tampilan UI/UX, mempercepat performa muat, merapikan struktur, dan menjaga website tetap optimal.',
@@ -926,16 +926,16 @@ export const BRAND_NODES: BrandNodeData[] = [
   },
   {
     id: 'fusionify-solutions',
-    name: 'Fusionify Solutions',
-    title: 'Fusionify Solutions',
+    name: 'Digital Works Solutions',
+    title: 'Digital Works Solutions',
     cat: { id: 'Layanan teknologi', en: 'Technology services' },
     summary: {
-      id: 'Sisi kerja langsung FUSIONIFY. Proyek klien, pengembangan custom, otomasi, pendampingan belajar, dan sejak 2025 juga integrasi AI serta AI workflow.',
-      en: 'FUSIONIFY’s hands-on services arm. Client projects, custom engineering, automation, study mentoring, and since 2025, AI integration and workflows.',
+      id: 'Sisi kerja langsung Digital Works. Proyek klien, pengembangan custom, otomasi, pendampingan belajar, dan sejak 2025 juga integrasi AI serta AI workflow.',
+      en: 'Digital Works’s hands-on services arm. Client projects, custom engineering, automation, study mentoring, and since 2025, AI integration and workflows.',
     },
     tone: 'go',
     status: { id: 'Aktif', en: 'Active' },
-    url: 'https://solutions.fusionify.id',
+    url: 'https://solutions.digitalworks.id',
     href: '/projects/fusionify-solutions/',
     mood: 'glasses',
     angleDeg: -38.57,
@@ -946,8 +946,8 @@ export const BRAND_NODES: BrandNodeData[] = [
     title: 'Premiumify',
     cat: { id: 'Produk digital & commerce', en: 'Digital products & commerce' },
     summary: {
-      id: 'Brand digital commerce FUSIONIFY untuk produk premium dan digital. Lahir dari bot pada November 2025, sekarang punya toko sendiri di web.',
-      en: 'FUSIONIFY’s digital commerce brand for premium and digital products. Born inside a bot in November 2025, now running its own storefront on the web.',
+      id: 'Brand digital commerce Digital Works untuk produk premium dan digital. Lahir dari bot pada November 2025, sekarang punya toko sendiri di web.',
+      en: 'Digital Works’s digital commerce brand for premium and digital products. Born inside a bot in November 2025, now running its own storefront on the web.',
     },
     tone: 'go',
     status: { id: 'Aktif', en: 'Active' },
@@ -958,8 +958,8 @@ export const BRAND_NODES: BrandNodeData[] = [
   },
   {
     id: 'fusionify-bot',
-    name: 'FUSIONIFY BOT',
-    title: 'FUSIONIFY BOT',
+    name: 'Digital Works Assistant',
+    title: 'Digital Works Assistant',
     cat: { id: 'Otomasi commerce', en: 'Commerce automation' },
     summary: {
       id: 'Otomasi commerce multi-channel untuk toko digital. Auto order di Telegram, store list di WhatsApp, dan toko yang tetap jualan saat pemiliknya tidur.',
@@ -967,7 +967,7 @@ export const BRAND_NODES: BrandNodeData[] = [
     },
     tone: 'go',
     status: { id: 'Aktif', en: 'Active' },
-    url: 'https://bot.fusionify.id',
+    url: 'https://bot.digitalworks.id',
     href: '/projects/fusionify-bot/',
     mood: 'wink',
     angleDeg: 64.28,
@@ -978,8 +978,8 @@ export const BRAND_NODES: BrandNodeData[] = [
     title: 'FTVPay',
     cat: { id: 'Pembayaran QRIS · dalam pengembangan', en: 'QRIS payments · in development' },
     summary: {
-      id: 'Proyek pembayaran FUSIONIFY yang berfokus pada QRIS. Masih dalam tahap pengembangan dan belum dirilis ke publik.',
-      en: 'FUSIONIFY’s QRIS-focused payment project. Currently under active development and not yet released to the public.',
+      id: 'Proyek pembayaran Digital Works yang berfokus pada QRIS. Masih dalam tahap pengembangan dan belum dirilis ke publik.',
+      en: 'Digital Works’s QRIS-focused payment project. Currently under active development and not yet released to the public.',
     },
     tone: 'wip',
     status: { id: 'Dalam pengembangan', en: 'In development' },
@@ -1799,8 +1799,8 @@ export const ECOSYSTEM_PROJECTS: ProjectCaseStudy[] = [
     stack: ['Android', 'SSH Tunneling', 'Multi-Server Routing'],
     isIllustration: true,
     summary: {
-      id: 'Titik awal FUSIONIFY. Berawal dari Tempest Tunnel pada 14 Mei 2022, berkembang menjadi aplikasi VPN Android dengan 10.000+ unduhan di Google Play, sebelum resmi pensiun pada 4 Juni 2026.',
-      en: 'The origin of FUSIONIFY. Started as Tempest Tunnel on May 14, 2022, scaled to an Android VPN app with 10,000+ Google Play installs, and retired cleanly on June 4, 2026.',
+      id: 'Titik awal Digital Works. Berawal dari Tempest Tunnel pada 14 Mei 2022, berkembang menjadi aplikasi VPN Android dengan 10.000+ unduhan di Google Play, sebelum resmi pensiun pada 4 Juni 2026.',
+      en: 'The origin of Digital Works. Started as Tempest Tunnel on May 14, 2022, scaled to an Android VPN app with 10,000+ Google Play installs, and retired cleanly on June 4, 2026.',
     },
     metrics: [
       { value: '10K+', label: { id: 'Unduhan Google Play', en: 'Google Play installs' } },
@@ -1832,14 +1832,14 @@ export const ECOSYSTEM_PROJECTS: ProjectCaseStudy[] = [
   },
   {
     slug: 'fusionify-solutions',
-    title: 'Fusionify Solutions',
+    title: 'Digital Works Solutions',
     cat: { id: 'Layanan teknologi', en: 'Technology services' },
     tone: 'go',
     status: { id: 'Aktif', en: 'Active' },
     year: '2022 – sekarang',
     role: { id: 'Pengembangan custom & integrasi AI', en: 'Custom engineering & AI integration' },
     stack: ['TypeScript', 'React / Next.js', 'Node.js', 'AI Workflows', 'Bot APIs'],
-    url: 'https://solutions.fusionify.id',
+    url: 'https://solutions.digitalworks.id',
     summary: {
       id: 'Lini jasa teknologi sejak 22 Desember 2022. Mengerjakan website, aplikasi web, bot, otomasi bisnis, pendampingan belajar, hingga integrasi AI sejak 2025.',
       en: 'Technology services division since December 22, 2022. Delivering custom websites, web apps, bots, workflow automation, mentoring, and AI integration since 2025.',
@@ -1853,7 +1853,7 @@ export const ECOSYSTEM_PROJECTS: ProjectCaseStudy[] = [
       id: [
         {
           heading: 'Teknologi sesuai kebutuhan, bukan ikut tren',
-          body: 'Setiap proyek klien di Fusionify Solutions dimulai dari membedah masalah nyatanya—entah itu company profile sekolah, sistem katalog, atau otomasi alur kerja internal.',
+          body: 'Setiap proyek klien di Digital Works Solutions dimulai dari membedah masalah nyatanya—entah itu company profile sekolah, sistem katalog, atau otomasi alur kerja internal.',
         },
       ],
       en: [
@@ -1900,14 +1900,14 @@ export const ECOSYSTEM_PROJECTS: ProjectCaseStudy[] = [
   },
   {
     slug: 'fusionify-bot',
-    title: 'FUSIONIFY BOT',
+    title: 'Digital Works Assistant',
     cat: { id: 'Otomasi commerce', en: 'Commerce automation' },
     tone: 'go',
     status: { id: 'Aktif', en: 'Active' },
     year: '2025 – sekarang',
     role: { id: 'Mesin bot commerce multi-channel', en: 'Multi-channel commerce bot engine' },
     stack: ['Telegram Bot API', 'WhatsApp Engine', 'QRIS Webhook', 'Voucher System'],
-    url: 'https://bot.fusionify.id',
+    url: 'https://bot.digitalworks.id',
     summary: {
       id: 'Sistem otomasi toko digital yang berjalan di WhatsApp (store list) dan Telegram (auto order sejak 26 November 2025).',
       en: 'Digital storefront automation running on WhatsApp (store list) and Telegram (auto order since November 26, 2025).',
@@ -2042,14 +2042,14 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
     dateStr: { id: '14 Mei 2022', en: '14 May 2022' },
     title: { id: 'Tempest Tunnel muncul', en: 'Tempest Tunnel appears' },
     fact: {
-      id: 'Baris pertama dari apa yang kini menjadi FUSIONIFY. Hari pertama dari semua yang ada di bawah.',
-      en: 'The first line of what is now FUSIONIFY. Day one of everything that followed.',
+      id: 'Baris pertama dari apa yang kini menjadi Digital Works. Hari pertama dari semua yang ada di bawah.',
+      en: 'The first line of what is now Digital Works. Day one of everything that followed.',
     },
   },
   {
     d: 222,
     dateStr: { id: '22 Des 2022', en: '22 Dec 2022' },
-    title: { id: 'Fusionify Solutions dibuka', en: 'Fusionify Solutions opens' },
+    title: { id: 'Digital Works Solutions dibuka', en: 'Digital Works Solutions opens' },
     fact: {
       id: 'Lini jasa mulai menerima pekerjaan, masih sebagai proyek, belum perusahaan.',
       en: 'The services arm begins taking client work, still operating as a project before incorporation.',
@@ -2058,10 +2058,10 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
   {
     d: 827,
     dateStr: { id: '18 Agu 2024', en: '18 Aug 2024' },
-    title: { id: 'PT FUSIONIFY DIGITAL STORE resmi berdiri', en: 'PT FUSIONIFY DIGITAL STORE incorporated' },
+    title: { id: 'Digital Works Studio resmi berdiri', en: 'Digital Works Studio incorporated' },
     fact: {
-      id: 'Badan hukum di Bogor, Jawa Barat. Sejak titik ini FUSIONIFY resmi jadi perusahaan.',
-      en: 'Legal entity incorporated in Bogor, West Java. From this point on, FUSIONIFY is officially a company.',
+      id: 'Badan hukum di Bogor, Jawa Barat. Sejak titik ini Digital Works resmi jadi perusahaan.',
+      en: 'Legal entity incorporated in Bogor, West Java. From this point on, Digital Works is officially a company.',
     },
   },
   {
@@ -2085,7 +2085,7 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
   {
     d: 1292,
     dateStr: { id: '26 Nov 2025', en: '26 Nov 2025' },
-    title: { id: 'Lini auto order Telegram FUSIONIFY BOT dimulai', en: 'FUSIONIFY BOT Telegram auto-order starts' },
+    title: { id: 'Lini auto order Telegram Digital Works Assistant dimulai', en: 'Digital Works Assistant Telegram auto-order starts' },
     fact: {
       id: 'Menyusul bot store list WhatsApp. Sekarang bot berjalan di dua channel.',
       en: 'Following the WhatsApp store-list bot. Now running across both channels.',
@@ -2096,8 +2096,8 @@ export const TIMELINE_MOMENTS: TimelineMoment[] = [
     dateStr: { id: '4 Jun 2026', en: '4 Jun 2026' },
     title: { id: 'Fusion VPN Ecosystem berakhir', en: 'Fusion VPN Ecosystem ends' },
     fact: {
-      id: 'Layanan produk yang memulai semuanya resmi berakhir. FUSIONIFY tetap jalan.',
-      en: 'The founding VPN line formally retires. FUSIONIFY continues moving forward.',
+      id: 'Layanan produk yang memulai semuanya resmi berakhir. Digital Works tetap jalan.',
+      en: 'The founding VPN line formally retires. Digital Works continues moving forward.',
     },
   },
   {
@@ -2123,21 +2123,21 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     title: { id: 'Awalnya sebuah proyek', en: 'Started as a project' },
     org: { id: 'Dari Tempest Tunnel ke Fusion Tempest', en: 'From Tempest Tunnel to Fusion Tempest' },
     body: {
-      id: 'Tempest Tunnel muncul pada 14 Mei 2022 lalu berkembang menjadi Tempest VPN, kemudian Fusion Tempest. Aktivitas usaha tercatat pada September, dan Fusionify Solutions dibuka pada 22 Desember 2022.',
-      en: 'Tempest Tunnel appeared on May 14, 2022 and grew into Tempest VPN, then Fusion Tempest. Commercial activity picked up in September, and Fusionify Solutions opened on December 22, 2022.',
+      id: 'Tempest Tunnel muncul pada 14 Mei 2022 lalu berkembang menjadi Tempest VPN, kemudian Fusion Tempest. Aktivitas usaha tercatat pada September, dan Digital Works Solutions dibuka pada 22 Desember 2022.',
+      en: 'Tempest Tunnel appeared on May 14, 2022 and grew into Tempest VPN, then Fusion Tempest. Commercial activity picked up in September, and Digital Works Solutions opened on December 22, 2022.',
     },
     tags: {
-      id: ['Tempest Tunnel', 'Fusion Tempest', 'Fusionify Solutions'],
-      en: ['Tempest Tunnel', 'Fusion Tempest', 'Fusionify Solutions'],
+      id: ['Tempest Tunnel', 'Fusion Tempest', 'Digital Works Solutions'],
+      en: ['Tempest Tunnel', 'Fusion Tempest', 'Digital Works Solutions'],
     },
   },
   {
     yr: '2024',
     title: { id: 'Resmi menjadi perusahaan', en: 'Officially a company' },
-    org: { id: 'PT FUSIONIFY DIGITAL STORE', en: 'PT FUSIONIFY DIGITAL STORE' },
+    org: { id: 'Digital Works Studio', en: 'Digital Works Studio' },
     body: {
-      id: 'Pada 18 Agustus 2024, PT FUSIONIFY DIGITAL STORE resmi berdiri sebagai badan hukum di Bogor, Jawa Barat, menjadi perusahaan di balik brand FUSIONIFY.',
-      en: 'On August 18, 2024, PT FUSIONIFY DIGITAL STORE was officially incorporated in Bogor, West Java as the legal company behind FUSIONIFY.',
+      id: 'Pada 18 Agustus 2024, Digital Works Studio resmi berdiri sebagai badan hukum di Bogor, Jawa Barat, menjadi perusahaan di balik brand Digital Works.',
+      en: 'On August 18, 2024, Digital Works Studio was officially incorporated in Bogor, West Java as the legal company behind Digital Works.',
     },
     tags: { id: ['Bogor', 'Badan hukum'], en: ['Bogor', 'Legal entity'] },
   },
@@ -2146,12 +2146,12 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     title: { id: 'Melangkah lebih jauh dari VPN', en: 'Stepping beyond VPN' },
     org: { id: 'Commerce & otomasi', en: 'Commerce & automation' },
     body: {
-      id: 'Fusionify Solutions mulai menangani integrasi AI dan AI workflow. Premiumify berdiri pada 7 November 2025, lalu FUSIONIFY BOT menyusul di akhir bulan, diawali bot store list WhatsApp sebelum lini auto order Telegram dimulai pada 26 November.',
-      en: 'Fusionify Solutions began handling AI integration and workflows. Premiumify launched on November 7, 2025, followed by FUSIONIFY BOT later that month across WhatsApp and Telegram auto-order on November 26.',
+      id: 'Digital Works Solutions mulai menangani integrasi AI dan AI workflow. Premiumify berdiri pada 7 November 2025, lalu Digital Works Assistant menyusul di akhir bulan, diawali bot store list WhatsApp sebelum lini auto order Telegram dimulai pada 26 November.',
+      en: 'Digital Works Solutions began handling AI integration and workflows. Premiumify launched on November 7, 2025, followed by Digital Works Assistant later that month across WhatsApp and Telegram auto-order on November 26.',
     },
     tags: {
-      id: ['Premiumify', 'FUSIONIFY BOT', 'Layanan AI'],
-      en: ['Premiumify', 'FUSIONIFY BOT', 'AI Services'],
+      id: ['Premiumify', 'Digital Works Assistant', 'Layanan AI'],
+      en: ['Premiumify', 'Digital Works Assistant', 'AI Services'],
     },
   },
   {
@@ -2159,8 +2159,8 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     title: { id: 'Membangun babak berikutnya', en: 'Building the next chapter' },
     org: { id: 'Platform, pembayaran, AI', en: 'Platforms, payments, AI' },
     body: {
-      id: 'Fusion VPN Ecosystem resmi berakhir pada 4 Juni 2026. FUSIONIFY terus jalan: StudyDate.id membuka beta, FTVPay masuk tahap pengembangan, TMail mulai dieksplorasi, dan partner baru bergabung di bulan Juni dan Juli.',
-      en: 'Fusion VPN Ecosystem formally retired on June 4, 2026. FUSIONIFY keeps shipping: StudyDate.id enters public beta, FTVPay enters development, TMail is explored, and new partners join in June and July.',
+      id: 'Fusion VPN Ecosystem resmi berakhir pada 4 Juni 2026. Digital Works terus jalan: StudyDate.id membuka beta, FTVPay masuk tahap pengembangan, TMail mulai dieksplorasi, dan partner baru bergabung di bulan Juni dan Juli.',
+      en: 'Fusion VPN Ecosystem formally retired on June 4, 2026. Digital Works keeps shipping: StudyDate.id enters public beta, FTVPay enters development, TMail is explored, and new partners join in June and July.',
     },
     tags: {
       id: ['StudyDate.id', 'FTVPay', 'TMail', 'VPN berakhir'],
@@ -2438,8 +2438,8 @@ export const KABAR_POSTS: KabarPost[] = [
     date: { id: '4 Juni 2026', en: '4 June 2026' },
     tag: { id: 'Pengumuman', en: 'Announcement' },
     title: {
-      id: 'Menutup Fusion VPN Ecosystem dengan rapi, dan bab baru FUSIONIFY',
-      en: 'Closing Fusion VPN Ecosystem cleanly, and FUSIONIFY’s next chapter',
+      id: 'Menutup Fusion VPN Ecosystem dengan rapi, dan bab baru Digital Works',
+      en: 'Closing Fusion VPN Ecosystem cleanly, and Digital Works’s next chapter',
     },
     excerpt: {
       id: 'Setelah lebih dari empat tahun sejak Tempest Tunnel lahir di Mei 2022, lini VPN resmi pensiun agar fokus penuh beralih ke platform, bot, dan AI.',
@@ -2448,13 +2448,13 @@ export const KABAR_POSTS: KabarPost[] = [
     body: {
       id: [
         'Pada 4 Juni 2026, seluruh layanan di bawah Fusion VPN Ecosystem—termasuk Fusion Tempest VPN—resmi dihentikan. Keputusan ini bukan langkah mundur, melainkan penyederhanaan fokus perusahaan.',
-        'Selama empat tahun perjalanannya, aplikasi tersebut melewati lebih dari 10.000 unduhan di Google Play dan menjadi fondasi lahirnya PT FUSIONIFY DIGITAL STORE.',
-        'Kini seluruh energi rekayasa kami dicurahkan untuk Fusionify Solutions, Premiumify, FUSIONIFY BOT, beta StudyDate.id, serta proyek-proyek baru seperti FTVPay dan Lumbung.',
+        'Selama empat tahun perjalanannya, aplikasi tersebut melewati lebih dari 10.000 unduhan di Google Play dan menjadi fondasi lahirnya Digital Works Studio.',
+        'Kini seluruh energi rekayasa kami dicurahkan untuk Digital Works Solutions, Premiumify, Digital Works Assistant, beta StudyDate.id, serta proyek-proyek baru seperti FTVPay dan Lumbung.',
       ],
       en: [
         'On June 4, 2026, all services under Fusion VPN Ecosystem—including Fusion Tempest VPN—officially shut down. This is a deliberate focus shift rather than a step back.',
-        'Over four years, the Android app passed 10,000+ Google Play installs and laid the groundwork for incorporating PT FUSIONIFY DIGITAL STORE.',
-        'Our engineering focus is now centered on Fusionify Solutions, Premiumify, FUSIONIFY BOT, StudyDate.id beta, and upcoming builds like FTVPay and Lumbung.',
+        'Over four years, the Android app passed 10,000+ Google Play installs and laid the groundwork for incorporating Digital Works Studio.',
+        'Our engineering focus is now centered on Digital Works Solutions, Premiumify, Digital Works Assistant, StudyDate.id beta, and upcoming builds like FTVPay and Lumbung.',
       ],
     },
   },
@@ -2486,8 +2486,8 @@ export const KABAR_POSTS: KabarPost[] = [
     date: { id: '26 November 2025', en: '26 November 2025' },
     tag: { id: 'Commerce & Bot', en: 'Commerce & Bot' },
     title: {
-      id: 'Premiumify dan FUSIONIFY BOT kini aktif di Telegram dan WhatsApp',
-      en: 'Premiumify and FUSIONIFY BOT now live across Telegram and WhatsApp',
+      id: 'Premiumify dan Digital Works Assistant kini aktif di Telegram dan WhatsApp',
+      en: 'Premiumify and Digital Works Assistant now live across Telegram and WhatsApp',
     },
     excerpt: {
       id: 'Dari toko digital yang bisa dipesan otomatis tengah malam hingga katalog web PWA yang berjalan sinkron.',
@@ -2495,11 +2495,11 @@ export const KABAR_POSTS: KabarPost[] = [
     },
     body: {
       id: [
-        'Setelah Premiumify meluncur pada 7 November 2025 bersama partner Syamxuanify, lini auto-order Telegram FUSIONIFY BOT resmi aktif pada 26 November 2025 melengkapi bot store list WhatsApp.',
+        'Setelah Premiumify meluncur pada 7 November 2025 bersama partner Syamxuanify, lini auto-order Telegram Digital Works Assistant resmi aktif pada 26 November 2025 melengkapi bot store list WhatsApp.',
         'Kombinasi ini memungkinkan pemilik toko digital memproses katalog, voucher, dan pembayaran QRIS secara otomatis 24 jam penuh.',
       ],
       en: [
-        'Following Premiumify’s launch on November 7, 2025 with partner Syamxuanify, FUSIONIFY BOT’s Telegram auto-order line went live on November 26, complementing our WhatsApp store-list bot.',
+        'Following Premiumify’s launch on November 7, 2025 with partner Syamxuanify, Digital Works Assistant’s Telegram auto-order line went live on November 26, complementing our WhatsApp store-list bot.',
         'Together they keep digital storefronts processing catalogs, vouchers, and QRIS checkouts automatically 24/7.',
       ],
     },
@@ -2524,13 +2524,13 @@ export const SIGN_PHRASES: Record<Lang, string[]> = {
 export const SOCIAL_LINKS = [
   {
     name: 'Instagram',
-    handle: '@fusionifytempestore',
-    url: 'https://www.instagram.com/fusionifytempestore/',
+    handle: '@farrelberwyn',
+    url: 'https://www.instagram.com/farrelberwyn/',
   },
   {
     name: 'TikTok',
-    handle: '@fusionifydigital',
-    url: 'https://www.tiktok.com/@fusionifydigital',
+    handle: '@farrelberwyn',
+    url: 'https://www.tiktok.com/@farrelberwyn',
   },
   {
     name: 'YouTube',
@@ -2539,8 +2539,8 @@ export const SOCIAL_LINKS = [
   },
   {
     name: 'X',
-    handle: '@FusionifyVPN',
-    url: 'https://x.com/FusionifyVPN',
+    handle: '@Digital WorksVPN',
+    url: 'https://x.com/Digital WorksVPN',
   },
   {
     name: 'Threads',
@@ -2559,17 +2559,17 @@ export const SOCIAL_LINKS = [
   },
   {
     name: 'LinkedIn',
-    handle: 'FUSIONIFY',
-    url: 'https://www.linkedin.com/company/fusionify-digital-group',
+    handle: 'Farrel Berwyn',
+    url: 'https://www.linkedin.com/in/farrelberwyn/',
   },
   {
     name: 'GitHub',
-    handle: '@FUSIONIFY-ID',
-    url: 'https://github.com/FUSIONIFY-ID',
+    handle: '@Digital Works-ID',
+    url: 'https://github.com/Digital Works-ID',
   },
   {
     name: 'Crunchbase',
-    handle: 'FUSIONIFY',
+    handle: 'Digital Works',
     url: 'https://www.crunchbase.com/organization/fusionify',
   },
 ];
@@ -2661,7 +2661,7 @@ export const UI_COPY = {
           val: 2022,
           suffix: '',
           title: 'Berawal dari proyek',
-          desc: 'Tempest Tunnel, 14 Mei 2022. Baris pertama dari apa yang kini menjadi FUSIONIFY.',
+          desc: 'Tempest Tunnel, 14 Mei 2022. Baris pertama dari apa yang kini menjadi Digital Works.',
         },
         {
           lab: 'Legacy',
@@ -2682,7 +2682,7 @@ export const UI_COPY = {
           val: 2,
           suffix: '',
           title: 'Channel bot aktif',
-          desc: 'FUSIONIFY BOT berjalan di WhatsApp dan Telegram. Discord menyusul.',
+          desc: 'Digital Works Assistant berjalan di WhatsApp dan Telegram. Discord menyusul.',
         },
         {
           lab: 'Kemitraan',
@@ -2696,7 +2696,7 @@ export const UI_COPY = {
           val: 2025,
           suffix: '',
           title: 'Layanan AI sejak',
-          desc: 'Integrasi, asisten, dan workflow berbasis AI lewat Fusionify Solutions.',
+          desc: 'Integrasi, asisten, dan workflow berbasis AI lewat Digital Works Solutions.',
         },
         {
           lab: 'Pendanaan',
@@ -2744,7 +2744,7 @@ export const UI_COPY = {
       statusCompany: 'Sudah jadi PT',
       replay: 'Putar ulang',
       source:
-        'Semua tanggal berasal dari catatan FUSIONIFY sendiri, sama dengan yang tertulis di Perjalanan dan Tanya jawab. Hari ke- dihitung sejak Tempest Tunnel muncul pada 14 Mei 2022. Tidak ada angka perkiraan di sini.',
+        'Semua tanggal berasal dari catatan Digital Works sendiri, sama dengan yang tertulis di Perjalanan dan Tanya jawab. Hari ke- dihitung sejak Tempest Tunnel muncul pada 14 Mei 2022. Tidak ada angka perkiraan di sini.',
     },
     vision: {
       kicker: 'Visi & misi',
@@ -2762,7 +2762,7 @@ export const UI_COPY = {
     },
     team: {
       kicker: 'Tim',
-      title: 'Orang-orang di balik FUSIONIFY.',
+      title: 'Orang-orang di balik Digital Works.',
     },
     partner: {
       kicker: 'Partner',
@@ -2781,9 +2781,9 @@ export const UI_COPY = {
       cta: 'Masih punya pertanyaan? Hubungi kami',
     },
     contact: {
-      kicker: 'Kontak',
-      title: 'Ceritakan Ide Anda, Kami Bantu Wujudkan.',
-      lead: 'Konsultasikan kebutuhan website bisnis Anda dengan tim Digital Works Studio untuk mendapatkan solusi yang tepat, modern, dan berdampak.',
+      kicker: 'MARI BEKERJA SAMA',
+      title: 'Siap Membuat Bisnis Anda Tampil Lebih Profesional?',
+      lead: 'Ceritakan kebutuhan usaha Anda. Kami siap membantu mendiskusikan solusi website yang tepat, mulai dari profil usaha hingga halaman promosi.',
       orDirect: 'Kontak Resmi:',
       copy: 'Salin',
       copiedToast: 'Email disalin. Tinggal tempel ya!',
@@ -2795,7 +2795,7 @@ export const UI_COPY = {
       botTitle: 'Digital Works Assistant',
       botStatus: 'siap bantu susun brief proyek Anda',
       bot: {
-        greet1: 'Halo! Saya Digital Works Assistant.',
+        greet1: 'Halo! Saya Digeeks.',
         greet2: 'Website seperti apa yang sedang Anda butuhkan?',
         chips: ['Website Profil', 'Website Bisnis', 'Landing Page', 'Toko Online / E-Commerce', 'Custom / Revamp'],
         askName: 'Baik! Boleh tahu nama atau nama usaha Anda?',
@@ -2909,7 +2909,7 @@ export const UI_COPY = {
           val: 2022,
           suffix: '',
           title: 'Started as a project',
-          desc: 'Tempest Tunnel, May 14, 2022. The very first line of what became FUSIONIFY.',
+          desc: 'Tempest Tunnel, May 14, 2022. The very first line of what became Digital Works.',
         },
         {
           lab: 'Legacy',
@@ -2930,7 +2930,7 @@ export const UI_COPY = {
           val: 2,
           suffix: '',
           title: 'Active bot channels',
-          desc: 'FUSIONIFY BOT runs on WhatsApp and Telegram. Discord up next.',
+          desc: 'Digital Works Assistant runs on WhatsApp and Telegram. Discord up next.',
         },
         {
           lab: 'Partnerships',
@@ -2944,7 +2944,7 @@ export const UI_COPY = {
           val: 2025,
           suffix: '',
           title: 'AI services since',
-          desc: 'Integrations, assistants, and AI-powered workflows via Fusionify Solutions.',
+          desc: 'Integrations, assistants, and AI-powered workflows via Digital Works Solutions.',
         },
         {
           lab: 'Funding',
@@ -2992,7 +2992,7 @@ export const UI_COPY = {
       statusCompany: 'Incorporated PT',
       replay: 'Replay',
       source:
-        'Every date comes from FUSIONIFY’s own records, matching Journey and FAQ. Day count starts from Tempest Tunnel on 14 May 2022. Zero estimates.',
+        'Every date comes from Digital Works’s own records, matching Journey and FAQ. Day count starts from Tempest Tunnel on 14 May 2022. Zero estimates.',
     },
     vision: {
       kicker: 'Vision & mission',
@@ -3010,7 +3010,7 @@ export const UI_COPY = {
     },
     team: {
       kicker: 'Team',
-      title: 'The people behind FUSIONIFY.',
+      title: 'The people behind Digital Works.',
     },
     partner: {
       kicker: 'Partners',
@@ -3029,9 +3029,9 @@ export const UI_COPY = {
       cta: 'Still have questions? Contact us',
     },
     contact: {
-      kicker: 'Contact',
-      title: 'Tell Us Your Idea, We Help Bring It to Life.',
-      lead: 'Consult on your business website needs with Digital Works Studio for a modern, conversion-ready digital solution.',
+      kicker: "LET'S WORK TOGETHER",
+      title: 'Ready to Make Your Business Look More Professional?',
+      lead: 'Tell us about your business needs. We are ready to help discuss the right website solution, from company profile to promotional landing pages.',
       orDirect: 'Official Contacts:',
       copy: 'Copy',
       copiedToast: 'Email copied. Ready to paste!',
@@ -3043,7 +3043,7 @@ export const UI_COPY = {
       botTitle: 'Digital Works Assistant',
       botStatus: 'ready to help structure your brief',
       bot: {
-        greet1: "Hi! I'm Digital Works Assistant.",
+        greet1: "Hi! I'm Digeeks.",
         greet2: 'What kind of website are you looking to build?',
         chips: ['Company Profile', 'Business Website', 'Landing Page', 'E-Commerce Store', 'Custom / Revamp'],
         askName: 'Got it! What is your name or company name?',

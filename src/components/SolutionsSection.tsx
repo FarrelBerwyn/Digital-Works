@@ -2,6 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Lang, UI_COPY } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
 import { IkonArrowRight } from './SealDefs';
+import { PixelFoam } from './PixelFoam';
+
+const FOAM_LIGHT = ['#ffffff', '#f7fbff', '#e6f2ff', '#cfe6ff', '#a8d2fa', '#7fb9f2'];
+const FOAM_BLUE = ['#0d6cd7', '#2a85e6', '#539de9'];
+const waveEdgeOnly = (_x: number, y: number) => y < 100;
 
 interface SolutionsSectionProps {
   lang: Lang;
@@ -251,6 +256,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ lang, onSele
   // Scroll-driven Sailboat animation synced to .wave-front contour
   const waveRef = useRef<HTMLDivElement>(null);
   const waveFrontRef = useRef<SVGSVGElement>(null);
+  const waveFrontPathRef = useRef<SVGPathElement>(null);
   const boatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -428,12 +434,24 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ lang, onSele
             preserveAspectRatio="none"
           >
             <path
+              ref={waveFrontPathRef}
               d="M0 60C95 60 130 22 230 22C330 22 375 78 480 78C565 78 610 38 705 38C800 38 855 68 945 68C1030 68 1080 28 1185 28C1285 28 1345 60 1440 60C1535 60 1570 22 1670 22C1770 22 1815 78 1920 78C2005 78 2050 38 2145 38C2240 38 2295 68 2385 68C2470 68 2520 28 2625 28C2725 28 2785 60 2880 60L2880 118L0 118Z"
               fill="currentColor"
               stroke="none"
             />
           </svg>
         </div>
+
+        <PixelFoam
+          pathRef={waveFrontPathRef}
+          edgeFilter={waveEdgeOnly}
+          palette={FOAM_LIGHT}
+          innerPalette={FOAM_BLUE}
+          reach={40}
+          innerReach={12}
+          drift={-45}
+          className="wave-foam"
+        />
 
         <div className="sail-boat" ref={boatRef}>
           <SailboatSvg />

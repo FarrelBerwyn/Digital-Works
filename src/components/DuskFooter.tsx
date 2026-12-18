@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Lang, SOCIAL_LINKS, UI_COPY, WEBSITE_SERVICES } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
-import { MascotHead } from './MascotSvg';
 import { BrandMark, BrandWordmark, IkonArrowUp } from './SealDefs';
 
 interface DuskFooterProps {
   lang: Lang;
   showDusk?: boolean;
+  /** Section rendered as a pinned layer over the dusk sky (e.g. contact). */
+  layer?: React.ReactNode;
   onNavigate: (path: string, hash?: string) => void;
 }
 
@@ -125,11 +126,30 @@ const SocialIcon: React.FC<{ name: string }> = ({ name }) => {
 export const DuskFooter: React.FC<DuskFooterProps> = ({
   lang,
   showDusk = true,
+  layer,
   onNavigate,
 }) => {
   const t = UI_COPY[lang];
   const duskRef = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  // Shrink the pinned layer's content so it always fits one viewport.
+  useEffect(() => {
+    const host = layerRef.current;
+    const wrap = host?.querySelector<HTMLElement>(':scope > .sec > .wrap');
+    if (!host || !wrap) return;
+    const fit = () => {
+      const avail = host.clientHeight - 110;
+      const s = Math.min(1, avail / Math.max(1, wrap.offsetHeight));
+      wrap.style.setProperty('--fit', s.toFixed(3));
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(host);
+    ro.observe(wrap);
+    fit();
+    return () => ro.disconnect();
+  }, [layer, showDusk]);
 
   useEffect(() => {
     if (!showDusk) return;
@@ -147,6 +167,12 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
   }, [showDusk]);
 
   const homePath = lang === 'en' ? '/en/' : '/';
+  const isNight = p > 0.6;
+  const nightRef = useRef(false);
+  useEffect(() => {
+    if (isNight && !nightRef.current) sfx.play('night');
+    nightRef.current = isNight;
+  }, [isNight]);
   const goRoute = (e: React.MouseEvent, route: string, hash?: string) => {
     e.preventDefault();
     sfx.play('plop');
@@ -163,9 +189,6 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
   const salakY = (1 - p) * 16;
   const mistOp = Math.sin(Math.min(1, p * 1.15) * Math.PI) * 0.85;
   const fliesOp = Math.max(0, Math.min(1, (p - 0.42) / 0.4));
-  const peekProgress = Math.max(0, Math.min(1, (p - 0.56) / 0.28));
-  const peekTranslate = (1 - peekProgress) * 76;
-  const bubbleOp = Math.max(0, Math.min(1, (p - 0.72) / 0.16));
 
   return (
     <>
@@ -333,38 +356,20 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
               </g>
             </svg>
 
-            {/* Peeking Mascot & Rooftop */}
-            <div
-              className="peek"
-              style={{
-                transform: `translate3d(0, ${peekTranslate.toFixed(1)}%, 0)`,
-              }}
-            >
-              <MascotHead mood="happy" className="w-full h-auto" />
-            </div>
-
-            <div className="peek-roof">
-              <div className="sign">
-                <BrandMark variant="white" className="w-full h-auto" />
-              </div>
-            </div>
-
-            <div
-              className="bubble peek-bubble"
-              style={{
-                opacity: bubbleOp,
-                transform: `scale(${(0.75 + bubbleOp * 0.25).toFixed(3)})`,
-              }}
-            >
-              {t.dusk.peekBubble}
-            </div>
-
             <div className="caption" style={{ opacity: Math.max(0.2, nightOp) }}>
               {t.dusk.caption}
             </div>
+
+            {/* Pinned content layer: stays until the footer scrolls in */}
+            {layer && (
+              <div ref={layerRef} className={`prs-layer${nightOp > 0.45 ? ' is-night' : ''}`}>
+                {layer}
+              </div>
+            )}
           </div>
         </section>
       )}
+
 
       <footer className="footer" data-cursor-dark="true">
         <div className="wrap">
@@ -443,15 +448,15 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
               <ul>
                 <li>
                   <a
-                    href="https://wa.me/6283111380628"
+                    href="https://wa.me/6282199004882"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    WhatsApp (+62 831-1138-0628)
+                    WhatsApp (+62 821-9900-4882)
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:hello@fusionify.id">hello@fusionify.id</a>
+                  <a href="mailto:hello@digitalworks.id">hello@digitalworks.id</a>
                 </li>
                 <li>
                   <a href={`${homePath}#kontak`} onClick={(e) => goRoute(e, homePath, '#kontak')}>
@@ -492,10 +497,6 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
               {' · '}
               <a href="/syarat-ketentuan/" onClick={(e) => goRoute(e, '/syarat-ketentuan/')}>
                 {t.footer.terms}
-              </a>
-              {' · '}
-              <a href="/media-kit/" onClick={(e) => goRoute(e, '/media-kit/')}>
-                {t.footer.mediaKit}
               </a>
             </span>
             <button

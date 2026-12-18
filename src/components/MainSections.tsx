@@ -9,7 +9,11 @@ import {
 } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
 import { EcosystemSection } from './EcosystemSection';
-import { HeroPose, MascotFull } from './MascotSvg';
+import { PrdScanner } from './PrdScanner';
+import { PixelHalo } from './PixelHalo';
+
+const HEAD_PIXELS = ['#0d6cd7', '#2a85e6', '#539de9', '#8cc2f5', '#cfe6ff'];
+import { HeroPose } from './MascotSvg';
 import { IkonArrowRight, SEAL_PATH } from './SealDefs';
 
 interface MainSectionsProps {
@@ -56,25 +60,72 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const processRef = useRef<HTMLElement>(null);
 
+  // Progress line ↔ scroll, both ways. The line fills while its track travels
+  // from 58% to 14% of the viewport; dragging the line scrolls the page to match.
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [fill, setFill] = useState(0);
+  const SYNC_START = 0.58;
+  const SYNC_END = 0.14;
+  const fillFromScroll = () => {
+    const el = trackRef.current;
+    if (!el) return null;
+    const vh = window.innerHeight;
+    const top = el.getBoundingClientRect().top;
+    return Math.max(0, Math.min(1, (vh * SYNC_START - top) / (vh * (SYNC_START - SYNC_END))));
+  };
+  const scrollToFill = (f: number, behavior: ScrollBehavior = 'auto') => {
+    const el = trackRef.current;
+    if (!el) return;
+    const vh = window.innerHeight;
+    const top = el.getBoundingClientRect().top;
+    const want = vh * SYNC_START - f * vh * (SYNC_START - SYNC_END);
+    window.scrollTo({ top: window.scrollY + (top - want), behavior });
+  };
+
   useEffect(() => {
     const onScroll = () => {
-      const sec = processRef.current;
-      if (!sec) return;
-      const rect = sec.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.top < vh * 0.72 && rect.bottom > vh * 0.25) {
-        const progress = Math.max(
-          0,
-          Math.min(0.99, (vh * 0.68 - rect.top) / Math.max(1, rect.height + vh * 0.15))
-        );
-        const stepIdx = Math.min(PROCESS_STEPS.length - 1, Math.floor(progress * PROCESS_STEPS.length));
-        setActiveProcess(stepIdx);
-      }
+      const f = fillFromScroll();
+      if (f !== null) setFill(f);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    const idx = Math.min(PROCESS_STEPS.length - 1, Math.floor(fill * PROCESS_STEPS.length * 0.999));
+    setActiveProcess((prev) => {
+      if (prev !== idx) sfx.play('step');
+      return idx;
+    });
+  }, [fill]);
+
+  const dragRef = useRef(false);
+  const fillAtPointer = (clientX: number) => {
+    const el = trackRef.current;
+    if (!el) return 0;
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+  };
+  const onRailDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.classList.add('dragging');
+    const f = fillAtPointer(e.clientX);
+    setFill(f);
+    scrollToFill(f);
+  };
+  const onRailMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current) return;
+    const f = fillAtPointer(e.clientX);
+    setFill(f);
+    scrollToFill(f);
+  };
+  const onRailUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current) return;
+    dragRef.current = false;
+    e.currentTarget.classList.remove('dragging');
+  };
 
   const activeFaqPose: HeroPose =
     openFaqIndex === null
@@ -180,6 +231,12 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
         </div>
       </section>
 
+      {/* PRD → Website scanner */}
+      <PrdScanner
+        lang={lang}
+        onCta={() => document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth' })}
+      />
+
       {/* SECTION 5: KEUNGGULAN KAMI VISIBLE; SOLUSI DIGITAL ORBIT PRESERVED BUT HIDDEN */}
       <EcosystemSection lang={lang} showSolutionsOrbit={false} onNavigate={onNavigate} />
 
@@ -193,11 +250,31 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
           </div>
 
           <div className="process-timeline">
-            <div className="process-track" aria-hidden="true">
-              <div
-                className="process-track-fill"
-                style={{ width: `${((activeProcess + 1) / PROCESS_STEPS.length) * 100}%` }}
-              />
+            <div
+              className="process-rail"
+              role="slider"
+              tabIndex={0}
+              aria-label={t.process.kicker}
+              aria-valuemin={1}
+              aria-valuemax={PROCESS_STEPS.length}
+              aria-valuenow={activeProcess + 1}
+              data-cursor="drag"
+              onPointerDown={onRailDown}
+              onPointerMove={onRailMove}
+              onPointerUp={onRailUp}
+              onPointerCancel={onRailUp}
+              onKeyDown={(e) => {
+                const step = 1 / PROCESS_STEPS.length;
+                if (e.key === 'ArrowRight') scrollToFill(Math.min(1, fill + step), 'smooth');
+                if (e.key === 'ArrowLeft') scrollToFill(Math.max(0, fill - step), 'smooth');
+              }}
+            >
+              <div className="process-track" ref={trackRef}>
+                <div className="process-track-fill" style={{ width: `${(fill * 100).toFixed(2)}%` }} />
+              </div>
+              <span className="process-head" style={{ left: `${(fill * 100).toFixed(2)}%` }}>
+                <PixelHalo palette={HEAD_PIXELS} shape="circle" pad={26} reach={16} speed={0.35} base={0.25} />
+              </span>
             </div>
 
             <ol className="process-grid">
@@ -216,8 +293,7 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
                       className="process-step-btn"
                       aria-current={isActive ? 'step' : undefined}
                       onClick={() => {
-                        sfx.play('tick');
-                        setActiveProcess(idx);
+                        scrollToFill((idx + 0.5) / PROCESS_STEPS.length, 'smooth');
                       }}
                     >
                       <div className="process-num-row">
@@ -286,9 +362,6 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
             <h2 className="h-sec" data-reveal="headline">{t.faq.title}</h2>
             <p className="faq-sublead" data-reveal="desc">{t.faq.subheadline}</p>
             <div className="faq-mascot" data-reveal="visual">
-              <div className="faq-mascot-svg">
-                <MascotFull pose={activeFaqPose} />
-              </div>
               <p className="note">{t.faq.note}</p>
             </div>
           </div>

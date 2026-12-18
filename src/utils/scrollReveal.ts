@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
+import { sfx } from './sfx';
 
 const REVEAL_SELECTOR = '[data-reveal]';
 const isRevealed = (el: HTMLElement) => el.getAttribute('data-revealed') === 'true';
 const markRevealed = (el: HTMLElement) => {
   if (!isRevealed(el)) {
     el.setAttribute('data-revealed', 'true');
+    // faint shimmer when a section headline arrives (throttled in sfx)
+    if (el.getAttribute('data-reveal') === 'headline' && el.getBoundingClientRect().top > 0) sfx.play('reveal');
   }
 };
 
@@ -44,7 +47,6 @@ export function useGlobalScrollReveal(dependencyKey: string, enabled = true): vo
       }
     });
 
-    if (pending.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -69,8 +71,9 @@ export function useGlobalScrollReveal(dependencyKey: string, enabled = true): vo
       if (checkTimer !== null) window.clearTimeout(checkTimer);
       checkTimer = window.setTimeout(() => {
         const curVh = window.innerHeight || 800;
-        pending.forEach((el) => {
-          if (isRevealed(el)) return;
+        // Query fresh every time: components can remount (hot reload, view swaps)
+        // with new nodes the observer never saw.
+        document.querySelectorAll<HTMLElement>(`${REVEAL_SELECTOR}:not([data-revealed="true"])`).forEach((el) => {
           const rect = el.getBoundingClientRect();
           if (rect.top <= curVh * 0.92) {
             markRevealed(el);
@@ -81,6 +84,7 @@ export function useGlobalScrollReveal(dependencyKey: string, enabled = true): vo
     };
 
     window.addEventListener('scroll', checkScrolledPast, { passive: true });
+    checkScrolledPast();
     window.addEventListener('resize', checkScrolledPast, { passive: true });
 
     return () => {

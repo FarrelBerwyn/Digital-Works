@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   ECOSYSTEM_PROJECTS,
   KABAR_POSTS,
@@ -9,7 +9,6 @@ import {
 } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
 import { ProjectCoverSvg } from './ArtworkSvg';
-import { MascotFull } from './MascotSvg';
 import {
   BrandMark,
   BrandWordmark,
@@ -228,7 +227,7 @@ export const KabarPage: React.FC<SubPageProps & { initialSlug?: string }> = ({
             <h1 style={{ fontSize: 'clamp(36px, 5.4vw, 72px)' }} data-reveal="headline">
               {activePost.title[lang]}
             </h1>
-            <p className="lead" data-reveal="desc">{activePost.date[lang]} · FUSIONIFY</p>
+            <p className="lead" data-reveal="desc">{activePost.date[lang]} · Digital Works</p>
           </div>
         </section>
 
@@ -280,8 +279,8 @@ export const KabarPage: React.FC<SubPageProps & { initialSlug?: string }> = ({
           <h1 data-reveal="headline">{lang === 'en' ? 'News & Release Notes.' : 'Kabar & Catatan Rilis.'}</h1>
           <p className="lead" data-reveal="desc">
             {lang === 'en'
-              ? 'Product milestones, platform launches, and honest updates straight from FUSIONIFY.'
-              : 'Catatan perjalanan, rilis produk baru, dan pembaruan jujur langsung dari dapur FUSIONIFY.'}
+              ? 'Product milestones, platform launches, and honest updates straight from Digital Works.'
+              : 'Catatan perjalanan, rilis produk baru, dan pembaruan jujur langsung dari dapur Digital Works.'}
           </p>
         </div>
       </section>
@@ -343,7 +342,7 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
     } else {
       const textColor = mode === 'dark' ? '#0b0f1a' : mode === 'white' ? '#ffffff' : '#0d6cd7';
       const dotColor = '#539de9';
-      svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 42"><text x="0" y="33" fill="${textColor}" font-family="'Afacad Flux', system-ui, sans-serif" font-weight="900" font-size="38" letter-spacing="0.02em">FUSIONIFY</text><circle cx="151" cy="18" r="4.8" fill="${dotColor}"/></svg>`;
+      svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 42"><text x="0" y="33" fill="${textColor}" font-family="'Afacad Flux', system-ui, sans-serif" font-weight="900" font-size="38" letter-spacing="0.02em">Digital Works</text><circle cx="151" cy="18" r="4.8" fill="${dotColor}"/></svg>`;
     }
 
     const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
@@ -395,8 +394,8 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
           <h1 data-reveal="headline">Media Kit</h1>
           <p className="lead" data-reveal="desc">
             {lang === 'en'
-              ? 'Official logos, color tokens, typography specimens, and company boilerplate for PT FUSIONIFY DIGITAL STORE.'
-              : 'Logo resmi, palet warna, tipografi, dan profil ringkas resmi PT FUSIONIFY DIGITAL STORE.'}
+              ? 'Official logos, color tokens, typography specimens, and company boilerplate for Digital Works Studio.'
+              : 'Logo resmi, palet warna, tipografi, dan profil ringkas resmi Digital Works Studio.'}
           </p>
         </div>
       </section>
@@ -537,7 +536,7 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
                 <b>Exo 2</b>
                 <small>Kickers, Dates &amp; Numerals</small>
               </div>
-              <p style={{ fontFamily: 'var(--f-num)', fontWeight: 800 }}>14 MEI 2022 · PT FUSIONIFY</p>
+              <p style={{ fontFamily: 'var(--f-num)', fontWeight: 800 }}>14 MEI 2022 · PT Digital Works</p>
             </div>
           </div>
         </div>
@@ -548,11 +547,11 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
             <dl className="mk-facts">
               <div>
                 <dt>{lang === 'en' ? 'Legal Name' : 'Badan Hukum'}</dt>
-                <dd>PT FUSIONIFY DIGITAL STORE</dd>
+                <dd>Digital Works Studio</dd>
               </div>
               <div>
                 <dt>{lang === 'en' ? 'Brand' : 'Nama Brand'}</dt>
-                <dd>FUSIONIFY</dd>
+                <dd>Digital Works</dd>
               </div>
               <div>
                 <dt>{lang === 'en' ? 'Headquarters' : 'Domisili'}</dt>
@@ -568,7 +567,7 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
               </div>
               <div>
                 <dt>Email</dt>
-                <dd>hello@fusionify.id</dd>
+                <dd>hello@digitalworks.id</dd>
               </div>
             </dl>
           </div>
@@ -577,8 +576,8 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
             <h2>{lang === 'en' ? 'Boilerplate' : 'Profil Singkat'}</h2>
             <p className="mk-boiler">
               {lang === 'en'
-                ? 'FUSIONIFY (PT FUSIONIFY DIGITAL STORE) is an Indonesian software and technology company based in Bogor, West Java. Starting as a technology project in May 2022 and incorporating in August 2024, FUSIONIFY builds digital commerce platforms, automation bots, community apps, and practical AI integrations.'
-                : 'FUSIONIFY (PT FUSIONIFY DIGITAL STORE) adalah perusahaan software dan teknologi asal Indonesia yang berbasis di Bogor, Jawa Barat. Bermula sebagai proyek teknologi pada Mei 2022 dan resmi berbadan hukum pada Agustus 2024, FUSIONIFY membangun platform digital, otomasi bot, aplikasi komunitas, serta integrasi AI praktis.'}
+                ? 'Digital Works (Digital Works Studio) is an Indonesian software and technology company based in Bogor, West Java. Starting as a technology project in May 2022 and incorporating in August 2024, Digital Works builds digital commerce platforms, automation bots, community apps, and practical AI integrations.'
+                : 'Digital Works (Digital Works Studio) adalah perusahaan software dan teknologi asal Indonesia yang berbasis di Bogor, Jawa Barat. Bermula sebagai proyek teknologi pada Mei 2022 dan resmi berbadan hukum pada Agustus 2024, Digital Works membangun platform digital, otomasi bot, aplikasi komunitas, serta integrasi AI praktis.'}
             </p>
           </div>
         </div>
@@ -594,8 +593,8 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
                   <path d="M5 13l4 4L19 7" />
                 </svg>
                 {lang === 'en'
-                  ? 'Write FUSIONIFY in uppercase when referring to the main brand.'
-                  : 'Tulis FUSIONIFY dengan huruf kapital saat merujuk pada brand utama.'}
+                  ? 'Write Digital Works in uppercase when referring to the main brand.'
+                  : 'Tulis Digital Works dengan huruf kapital saat merujuk pada brand utama.'}
               </li>
               <li>
                 <svg className="ikon" viewBox="0 0 24 24" aria-hidden="true">
@@ -653,9 +652,6 @@ export const MediaKitPage: React.FC<SubPageProps> = ({ lang, onNavigate, onToast
           <svg className="bg-seal" viewBox="0 0 100 100" aria-hidden="true">
             <path d={SEAL_PATH} fill="currentColor" />
           </svg>
-          <div style={{ maxWidth: '170px' }}>
-            <MascotFull pose="happy" />
-          </div>
           <div>
             <h2>{lang === 'en' ? 'Need custom press assets?' : 'Butuh aset khusus atau wawancara?'}</h2>
             <p>
@@ -713,7 +709,7 @@ export const LegalPage: React.FC<
               : UI_COPY[lang].footer.terms}
           </h1>
           <p className="lead" data-reveal="desc">
-            PT FUSIONIFY DIGITAL STORE · Bogor, Jawa Barat ·{' '}
+            Digital Works Studio · Bogor, Jawa Barat ·{' '}
             {lang === 'en' ? 'Updated July 2026' : 'Diperbarui Juli 2026'}
           </p>
         </div>
@@ -726,53 +722,53 @@ export const LegalPage: React.FC<
               <>
                 <h2>1. Information We Collect</h2>
                 <p>
-                  FUSIONIFY (operated by PT FUSIONIFY DIGITAL STORE) keeps data collection minimal.
-                  When you browse fusionify.id, we store only local browser preferences such as your
+                  Digital Works (operated by Digital Works Studio) keeps data collection minimal.
+                  When you browse digitalworks.id, we store only local browser preferences such as your
                   chosen language (`ID` / `EN`) and sound toggle state.
                 </p>
                 <h2>2. Contact &amp; Assistant Interactions</h2>
                 <p>
                   Messages composed in our interactive contact assistant are compiled locally in your
                   browser and handed off only when you choose to open WhatsApp or your email client to
-                  send them to hello@fusionify.id or +62 831-1138-0628.
+                  send them to hello@digitalworks.id or +62 821-9900-4882.
                 </p>
                 <h2>3. Ecosystem Services</h2>
                 <p>
-                  Sub-platforms such as StudyDate.id (beta), Premiumify, FUSIONIFY BOT, and
-                  Fusionify Solutions apply dedicated operational safeguards appropriate to each
+                  Sub-platforms such as StudyDate.id (beta), Premiumify, Digital Works Assistant, and
+                  Digital Works Solutions apply dedicated operational safeguards appropriate to each
                   service. Fusion VPN Ecosystem formally retired on June 4, 2026 and no longer
                   processes active VPN sessions.
                 </p>
                 <h2>4. Contact for Privacy Requests</h2>
                 <p>
                   For questions or deletion requests, reach us at{' '}
-                  <a href="mailto:hello@fusionify.id">hello@fusionify.id</a>.
+                  <a href="mailto:hello@digitalworks.id">hello@digitalworks.id</a>.
                 </p>
               </>
             ) : (
               <>
                 <h2>1. Data yang Kami Kumpulkan</h2>
                 <p>
-                  FUSIONIFY (dikelola oleh PT FUSIONIFY DIGITAL STORE) mengumpulkan data seminimal
-                  mungkin. Saat mengunjungi fusionify.id, hanya preferensi antarmuka seperti pilihan
+                  Digital Works (dikelola oleh Digital Works Studio) mengumpulkan data seminimal
+                  mungkin. Saat mengunjungi digitalworks.id, hanya preferensi antarmuka seperti pilihan
                   bahasa (`ID` / `EN`) dan status suara yang disimpan secara lokal di browser Anda.
                 </p>
                 <h2>2. Interaksi Kontak &amp; Asisten Bot</h2>
                 <p>
                   Pesan yang Anda susun melalui bot kontak di halaman utama diproses di browser Anda
                   sendiri dan baru diteruskan ketika Anda memilih mengirimnya lewat WhatsApp atau
-                  aplikasi email menuju hello@fusionify.id atau +62 831-1138-0628.
+                  aplikasi email menuju hello@digitalworks.id atau +62 821-9900-4882.
                 </p>
                 <h2>3. Layanan dalam Ekosistem</h2>
                 <p>
-                  Produk terpisah seperti StudyDate.id (beta), Premiumify, FUSIONIFY BOT, dan
-                  Fusionify Solutions menerapkan aturan privasi teknis sesuai fungsi masing-masing.
+                  Produk terpisah seperti StudyDate.id (beta), Premiumify, Digital Works Assistant, dan
+                  Digital Works Solutions menerapkan aturan privasi teknis sesuai fungsi masing-masing.
                   Fusion VPN Ecosystem telah resmi berakhir pada 4 Juni 2026.
                 </p>
                 <h2>4. Hubungi Kami</h2>
                 <p>
                   Untuk pertanyaan terkait privasi atau penghapusan data, silakan email ke{' '}
-                  <a href="mailto:hello@fusionify.id">hello@fusionify.id</a>.
+                  <a href="mailto:hello@digitalworks.id">hello@digitalworks.id</a>.
                 </p>
               </>
             )
@@ -781,24 +777,24 @@ export const LegalPage: React.FC<
               <h2>1. Scope of Services</h2>
               <p>
                 This website documents the brands, software services, and experimental projects
-                developed by PT FUSIONIFY DIGITAL STORE in Bogor, West Java, Indonesia.
+                developed by Digital Works Studio in Bogor, West Java, Indonesia.
               </p>
               <h2>2. Honest Product Status</h2>
               <p>
                 Each item in our ecosystem states its current lifecycle stage clearly: active
-                (Fusionify Solutions, Premiumify, FUSIONIFY BOT), beta (StudyDate.id), in
+                (Digital Works Solutions, Premiumify, Digital Works Assistant), beta (StudyDate.id), in
                 development (FTVPay), planned (TMail), or retired (Fusion Tempest VPN / Fusion VPN
                 Ecosystem as of June 4, 2026).
               </p>
               <h2>3. Intellectual Property</h2>
               <p>
-                All brand marks, mascot illustrations, and editorial materials belong to PT FUSIONIFY
+                All brand marks, mascot illustrations, and editorial materials belong to PT Digital Works
                 DIGITAL STORE unless explicitly licensed under our Media Kit guidelines.
               </p>
               <h2>4. Governing Law</h2>
               <p>
                 These terms are governed by the laws of the Republic of Indonesia. Questions may be
-                directed to <a href="mailto:hello@fusionify.id">hello@fusionify.id</a>.
+                directed to <a href="mailto:hello@digitalworks.id">hello@digitalworks.id</a>.
               </p>
             </>
           ) : (
@@ -806,24 +802,24 @@ export const LegalPage: React.FC<
               <h2>1. Ruang Lingkup</h2>
               <p>
                 Situs web ini memuat profil resmi brand, layanan teknologi, dan proyek yang
-                dikembangkan oleh PT FUSIONIFY DIGITAL STORE di Bogor, Jawa Barat, Indonesia.
+                dikembangkan oleh Digital Works Studio di Bogor, Jawa Barat, Indonesia.
               </p>
               <h2>2. Status Produk Apa Adanya</h2>
               <p>
-                Setiap produk dan eksperimen dicantumkan sesuai kondisi nyatanya: aktif (Fusionify
-                Solutions, Premiumify, FUSIONIFY BOT), beta (StudyDate.id), dalam pengembangan
+                Setiap produk dan eksperimen dicantumkan sesuai kondisi nyatanya: aktif (Digital Works
+                Solutions, Premiumify, Digital Works Assistant), beta (StudyDate.id), dalam pengembangan
                 (FTVPay), direncanakan (TMail), atau telah berakhir (Fusion Tempest VPN per 4 Juni
                 2026).
               </p>
               <h2>3. Hak Kekayaan Intelektual</h2>
               <p>
-                Seluruh merek dagang, ilustrasi maskot, dan materi teks dimiliki oleh PT FUSIONIFY
+                Seluruh merek dagang, ilustrasi maskot, dan materi teks dimiliki oleh PT Digital Works
                 DIGITAL STORE, kecuali penggunaan aset resmi sesuai panduan Media Kit.
               </p>
               <h2>4. Hukum yang Berlaku</h2>
               <p>
                 Ketentuan ini tunduk pada hukum Republik Indonesia. Pertanyaan resmi dapat dikirimkan
-                ke <a href="mailto:hello@fusionify.id">hello@fusionify.id</a>.
+                ke <a href="mailto:hello@digitalworks.id">hello@digitalworks.id</a>.
               </p>
             </>
           )}

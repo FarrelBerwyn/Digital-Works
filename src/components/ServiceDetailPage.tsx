@@ -9,7 +9,7 @@ interface ServiceDetailPageProps {
   onNavigate: (path: string, hash?: string) => void;
 }
 
-const WHATSAPP_BASE = 'https://wa.me/6283111380628';
+const WHATSAPP_BASE = 'https://wa.me/6282199004882';
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   lang,

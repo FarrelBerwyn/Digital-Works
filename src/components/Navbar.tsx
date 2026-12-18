@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Lang, UI_COPY } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
-import { MascotFull } from './MascotSvg';
 import { BrandMark, BrandWordmark, IkonExternal } from './SealDefs';
 
 interface NavbarProps {
@@ -62,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     onNavigate(route);
   };
 
-  const waHref = `https://wa.me/6283111380628?text=${encodeURIComponent(
+  const waHref = `https://wa.me/6282199004882?text=${encodeURIComponent(
     lang === 'en'
       ? "Hello DIGITALWORKS, I'd like to consult about building a website via WhatsApp."
       : 'Halo DIGITALWORKS, saya ingin konsultasi mengenai pembuatan website melalui WhatsApp.'
@@ -105,11 +104,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </li>
             <li>
               <a
-                href="/kabar/"
-                className={currentPath === '/kabar/' ? 'active' : ''}
-                onClick={(e) => goRoute(e, '/kabar/')}
+                href="#karya"
+                onClick={(e) => goSection(e, '#karya')}
               >
-                {t.nav.news}
+                Portofolio
               </a>
             </li>
           </ul>
@@ -213,8 +211,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           </li>
           <li>
-            <a href="/kabar/" onClick={(e) => goRoute(e, '/kabar/')}>
-              {t.nav.news}
+            <a href="#karya" onClick={(e) => goSection(e, '#karya')}>
+              Portofolio
             </a>
           </li>
           <li>
@@ -231,9 +229,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           </li>
         </ul>
-        <div className="drawer-mascot">
-          <MascotFull pose="wink" />
-        </div>
       </div>
     </>
   );

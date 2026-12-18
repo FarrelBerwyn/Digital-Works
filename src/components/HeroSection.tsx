@@ -2,6 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Lang, UI_COPY } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
 import { FloatingLaptop } from './FloatingLaptop';
+import { PixelFoam } from './PixelFoam';
+
+const SHORE_LIGHT = ['#5fb5fa', '#7fc4fb', '#9cd8ff', '#bfe6ff', '#d8f2ff', '#eef9ff'];
+const SHORE_DEEP = ['#0d6cd7', '#1b7ce4', '#2a85e6', '#58aff8'];
+// Rotating hero phrase: fixed lead-in word, then phrases that loop slowly enough to read.
+const HERO_ROTATE = {
+  id: { lead: 'untuk', phrases: ['Bisnis Bertumbuh.', 'Brand Terpercaya.', 'Pasar Lebih Luas.', 'Omzet Meningkat.'] },
+  en: { lead: 'to', phrases: ['Grow Your Business.', 'Reach New Customers.', 'Earn Lasting Trust.', 'Boost Your Sales.'] },
+}
+const ROTATE_HOLD_MS = 3800;
+
+const shoreEdgeOnly = (_x: number, y: number) => y < 640;
 import { IkonArrowDown, IkonExternal, SEAL_PATH } from './SealDefs';
 
 interface HeroSectionProps {
@@ -22,9 +34,23 @@ const DEEP_COAST_PATH =
 export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, onScrollTo }) => {
   const t = UI_COPY[lang];
   const wrapRef = useRef<HTMLDivElement>(null);
+  const foamPathRef = useRef<SVGPathElement>(null);
+  const deepPathRef = useRef<SVGPathElement>(null);
   const [wipeProgress, setWipeProgress] = useState(0);
   const [cursorShift, setCursorShift] = useState({ x: 0, y: 0 });
   const [entered, setEntered] = useState(false);
+  const [phraseIdx, setPhraseIdx] = useState(0);
+
+  useEffect(() => {
+    if (!entered) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => {
+      // pause while the tab is hidden so it doesn't race ahead
+      if (document.hidden) return;
+      setPhraseIdx((i) => (i + 1) % HERO_ROTATE.id.phrases.length);
+    }, ROTATE_HOLD_MS);
+    return () => window.clearInterval(id);
+  }, [entered]);
 
   useEffect(() => {
     if (!ready) return;
@@ -50,6 +76,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Let #solusi slide over the hero only once the wave has covered it.
+  useEffect(() => {
+    const wiped = wipeProgress > 0.42;
+    const root = document.documentElement;
+    if (wiped !== root.classList.contains('hero-wiped') && wipeProgress > 0.02) sfx.play('whoosh');
+    root.classList.toggle('hero-wiped', wiped);
+  }, [wipeProgress]);
+  useEffect(() => () => document.documentElement.classList.remove('hero-wiped'), []);
 
   // Subtle cursor reactive wave tilt while scrolling
   useEffect(() => {
@@ -107,7 +142,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
 
   // Reveal writing caption as soon as wave enters solid blue, fade smoothly into centered #solusi
   const wipeSayIn = wipeProgress < 0.28 ? 0 : Math.min(1, (wipeProgress - 0.28) / 0.14);
-  const wipeSayOut = wipeProgress > 0.80 ? Math.max(0, 1 - (wipeProgress - 0.80) / 0.16) : 1;
+  // Keep the caption visible; it glides up so #solusi can tuck in right below it.
+  const wipeSayOut = 1;
+  const wipeSayLift = Math.max(0, Math.min(1, (wipeProgress - 0.45) / 0.5));
   const wipeSayOpacity = wipeSayIn * wipeSayOut;
   const wipeSayScale = 0.92 + wipeSayOpacity * 0.08;
 
@@ -122,7 +159,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
           <div className="hero-copy">
             <h1>
               <span className="l1">{t.hero.line1}</span>
-              <span className="l2">{t.hero.line2}</span>
+              <span className="l2">
+                <span className="sr-only">{t.hero.line2}</span>
+                <span aria-hidden="true">
+                  {HERO_ROTATE[lang].lead}{' '}
+                  <span className="hero-rot">
+                    {HERO_ROTATE[lang].phrases.map((ph, i) => (
+                      <span
+                        key={`${lang}-${i}`}
+                        className={`hero-rot-item${i === phraseIdx ? ' on' : ''}${
+                          i === (phraseIdx - 1 + HERO_ROTATE[lang].phrases.length) % HERO_ROTATE[lang].phrases.length
+                            ? ' out'
+                            : ''
+                        }`}
+                      >
+                        {ph.split(' ').map((w, wi) => (
+                          <span key={wi} className="w" style={{ '--wi': wi } as React.CSSProperties}>
+                            {w}
+                          </span>
+                        ))}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              </span>
             </h1>
             <p className="lead">{t.hero.lead}</p>
             <div className="hero-cta">
@@ -165,7 +225,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
               <path d={SEAL_PATH} fill="none" strokeWidth="0.4" strokeDasharray="1.5 2.5" />
             </svg>
 
-            <FloatingLaptop lang={lang} onExplore={() => onScrollTo('#karya')} />
+            <FloatingLaptop lang={lang} open={entered && wipeProgress < 0.08} onExplore={() => onScrollTo('#karya')} />
           </div>
         </div>
 
@@ -201,6 +261,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
             <g transform="rotate(-38 500 500)">
               <g transform={`translate(${uFoam.toFixed(1)} ${vFoam.toFixed(1)})`}>
                 <path
+                  ref={foamPathRef}
                   d={FOAM_COAST_PATH}
                   fill="url(#shoreFoamGrad)"
                   stroke="#eef9ff"
@@ -224,6 +285,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
 
               <g transform={`translate(${uDeep.toFixed(1)} ${vDeep.toFixed(1)})`}>
                 <path
+                  ref={deepPathRef}
                   d={DEEP_COAST_PATH}
                   fill="#0d6cd7"
                   stroke="rgba(148, 205, 255, 0.45)"
@@ -233,11 +295,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
             </g>
           </svg>
 
+          <PixelFoam pathRef={foamPathRef} edgeFilter={shoreEdgeOnly} palette={SHORE_LIGHT} reach={52} />
+          <PixelFoam
+            pathRef={deepPathRef}
+            edgeFilter={shoreEdgeOnly}
+            palette={SHORE_DEEP}
+            reach={34}
+            className="foam-deep"
+          />
+
           <div
             className="wipe-say"
             style={{
               opacity: wipeSayOpacity,
-              transform: `translateY(${((1 - wipeSayOpacity) * 16).toFixed(1)}px) scale(${wipeSayScale.toFixed(3)})`,
+              transform: `translateY(calc(${((1 - wipeSayOpacity) * 16).toFixed(1)}px - ${(wipeSayLift * 30).toFixed(2)}svh)) scale(${wipeSayScale.toFixed(3)})`,
             }}
           >
             <p className="wipe-write">

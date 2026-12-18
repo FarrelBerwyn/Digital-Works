@@ -5,7 +5,6 @@ import { DuskFooter } from './components/DuskFooter';
 import { HeroSection } from './components/HeroSection';
 import { MainSections } from './components/MainSections';
 import { SolutionsSection } from './components/SolutionsSection';
-import { MascotHead } from './components/MascotSvg';
 import { Navbar } from './components/Navbar';
 import { BrandMark, IkonArrowRight, SEAL_PATH, SealDefs } from './components/SealDefs';
 import { ServiceDetailPage } from './components/ServiceDetailPage';
@@ -134,7 +133,7 @@ export default function App() {
     window.localStorage.setItem('lang', lang);
 
     const parsedView = parseRoute(currentPath).view;
-    const defaultTitle = 'FUSIONIFY · Fuse Ideas. Build Progress.';
+    const defaultTitle = 'Digital Works';
     const defaultDesc =
       lang === 'en'
         ? 'FUSIONIFY (PT FUSIONIFY DIGITAL STORE) is a software and technology company from Bogor building digital products, web platforms, bots, automation, and AI integrations.'
@@ -326,7 +325,6 @@ export default function App() {
             <HeroSection lang={lang} ready={loaderDone} onScrollTo={scrollToHash} />
             <SolutionsSection lang={lang} onSelectSolution={() => scrollToHash('#kontak')} />
             <MainSections lang={lang} onNavigate={(p) => handleNavigate(p)} />
-            <ContactJarSection lang={lang} onToast={showToast} />
           </>
         )}
 
@@ -377,14 +375,13 @@ export default function App() {
       <DuskFooter
         lang={lang}
         showDusk={view.type === 'home'}
+        layer={view.type === 'home' ? <ContactJarSection lang={lang} onToast={showToast} /> : undefined}
         onNavigate={handleNavigate}
       />
 
       {/* Toast Banner */}
       <div className={`toast ${toastShow ? 'show' : ''}`} role="status" aria-live="polite">
-        <div style={{ width: '32px', height: '24px', flexShrink: 0 }}>
-          <MascotHead mood="happy" className="w-full h-full" />
-        </div>
+        <span className="toast-dot" aria-hidden="true" />
         <span>{toastMsg}</span>
       </div>
 
