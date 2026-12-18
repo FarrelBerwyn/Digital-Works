@@ -229,6 +229,27 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           </li>
         </ul>
+        <div className="drawer-tools">
+          <button
+            type="button"
+            className={`drawer-chip${soundOn ? ' on' : ''}`}
+            aria-pressed={soundOn}
+            onClick={onToggleSound}
+          >
+            {soundOn ? (lang === 'en' ? 'Sound on' : 'Suara aktif') : lang === 'en' ? 'Sound off' : 'Suara mati'}
+          </button>
+          <button
+            type="button"
+            className="drawer-chip"
+            onClick={() => {
+              sfx.play('tick');
+              onToggleLang();
+            }}
+            aria-label={t.nav.langSwitchLabel}
+          >
+            <b className={lang === 'id' ? 'on' : ''}>ID</b> / <b className={lang === 'en' ? 'on' : ''}>EN</b>
+          </button>
+        </div>
       </div>
     </>
   );

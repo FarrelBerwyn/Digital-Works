@@ -105,6 +105,30 @@ export default function App() {
     () => window.localStorage.getItem('langHintDismissed') === '1'
   );
 
+  // Language hint: peeks in for a few seconds, hides, and comes back later.
+  const [hintPeek, setHintPeek] = useState(false);
+  useEffect(() => {
+    if (hintDismissed) return;
+    const SHOW_MS = 6000;
+    const GAP_MS = 45000;
+    const timers: number[] = [];
+    const cycle = (delay: number) => {
+      timers.push(
+        window.setTimeout(() => {
+          setHintPeek(true);
+          timers.push(
+            window.setTimeout(() => {
+              setHintPeek(false);
+              cycle(GAP_MS);
+            }, SHOW_MS)
+          );
+        }, delay)
+      );
+    };
+    cycle(3500);
+    return () => timers.forEach((id) => window.clearTimeout(id));
+  }, [hintDismissed]);
+
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
     setToastShow(true);
@@ -387,7 +411,7 @@ export default function App() {
 
       {/* Language Switch Hint Pill */}
       {!hintDismissed && view.type === 'home' && (
-        <div className="lang-hint">
+        <div className={`lang-hint${hintPeek ? ' peek' : ''}`} aria-hidden={!hintPeek}>
           <button
             type="button"
             className="switch-btn"

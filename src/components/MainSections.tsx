@@ -57,7 +57,7 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
   const missionsView = useInViewOnce<HTMLOListElement>(0.12);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [activeProcess, setActiveProcess] = useState(0);
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const processRef = useRef<HTMLElement>(null);
 
   // Progress line ↔ scroll, both ways. The line fills while its track travels
@@ -73,7 +73,23 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
     const top = el.getBoundingClientRect().top;
     return Math.max(0, Math.min(1, (vh * SYNC_START - top) / (vh * (SYNC_START - SYNC_END))));
   };
+  const isMobileRef = useRef(
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const on = () => {
+      isMobileRef.current = mq.matches;
+    };
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const scrollToFill = (f: number, behavior: ScrollBehavior = 'auto') => {
+    if (isMobileRef.current) {
+      // on phones the line is a plain slider: move it, never the page
+      setFill(f);
+      return;
+    }
     const el = trackRef.current;
     if (!el) return;
     const vh = window.innerHeight;
@@ -83,6 +99,10 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
   };
 
   useEffect(() => {
+    if (isMobileRef.current) {
+      setFill(0.5 / PROCESS_STEPS.length);
+      return;
+    }
     const onScroll = () => {
       const f = fillFromScroll();
       if (f !== null) setFill(f);
