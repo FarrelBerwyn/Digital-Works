@@ -65,10 +65,12 @@ export const BrandWordmark: React.FC<{
   color?: string;
   accent?: string;
   height?: number;
-}> = ({ className = '', color = '#0d6cd7' }) => (
+  /** Crop; the default leaves room around the letters. */
+  viewBox?: string;
+}> = ({ className = '', color = '#0d6cd7', viewBox = '0 0 288 42' }) => (
   <svg
     className={className}
-    viewBox="0 0 288 42"
+    viewBox={viewBox}
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-label="DIGITALWORKS"

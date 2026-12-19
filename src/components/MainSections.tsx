@@ -59,6 +59,7 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [activeProcess, setActiveProcess] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [faqAll, setFaqAll] = useState(false); // phones start with the first six
   const processRef = useRef<HTMLElement>(null);
 
   // The line fills while its track travels from 58% to 14% of the viewport.
@@ -402,7 +403,7 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
           </div>
 
           <div className="faq-col">
-            <div className="faq">
+            <div className={`faq ${faqAll ? 'all' : ''}`}>
               {FAQS.map((item, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
@@ -439,6 +440,11 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
               })}
             </div>
 
+            {!faqAll && (
+              <button type="button" className="faq-more" onClick={() => setFaqAll(true)}>
+                {lang === 'en' ? 'Show all questions' : 'Lihat semua pertanyaan'}
+              </button>
+            )}
             <div className="faq-cta-wrap" data-reveal="cta">
               <a href="#kontak" className="faq-cta" onClick={scrollToContact}>
                 <span>{t.faq.cta}</span>

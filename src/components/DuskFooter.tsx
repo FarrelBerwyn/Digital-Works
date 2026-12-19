@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Lang, SOCIAL_LINKS, UI_COPY, WEBSITE_SERVICES } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
+import { FooterGlow } from './FooterGlow';
 import { BrandMark, BrandWordmark, IkonArrowUp } from './SealDefs';
 
 interface DuskFooterProps {
@@ -377,16 +378,38 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
 
       <footer className="footer" data-cursor-dark="true">
         <div className="wrap">
-          <div className="big" data-reveal="headline">
-            <BrandWordmark color="#ffffff" accent="#539de9" />
-          </div>
-
           <div className="fcols">
-            <div data-reveal="card" style={{ '--i': 0 } as React.CSSProperties}>
+            <div className="fbrand" data-reveal="card" style={{ '--i': 0 } as React.CSSProperties}>
+              <a
+                className="brand"
+                href={homePath}
+                aria-label="DIGITALWORKS"
+                onClick={(e) => goRoute(e, homePath)}
+              >
+                <BrandMark className="brand-mark" variant="white" />
+                <BrandWordmark className="brand-word" color="#ffffff" accent="#ffffff" />
+              </a>
               <p>{t.footer.desc}</p>
-              <p style={{ marginTop: '10px', opacity: 0.72 }}>
-                {t.footer.subDesc}
-              </p>
+              <p className="fsub">{t.footer.subDesc}</p>
+              <div className="fsocial">
+                <ul aria-label={t.footer.follow}>
+                  {SOCIAL_LINKS.filter((s) =>
+                    ['Instagram', 'LinkedIn', 'TikTok'].includes(s.name)
+                  ).map((soc) => (
+                    <li key={soc.name}>
+                      <a
+                        href={soc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${soc.name} (${soc.handle})`}
+                        title={`${soc.name} · ${soc.handle}`}
+                      >
+                        <SocialIcon name={soc.name} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div data-reveal="card" style={{ '--i': 1 } as React.CSSProperties}>
@@ -470,28 +493,17 @@ export const DuskFooter: React.FC<DuskFooterProps> = ({
               </ul>
             </div>
           </div>
+        </div>
 
-          <div className="fsocial" data-reveal="section">
-            <span className="fh">{t.footer.follow}</span>
-            <ul>
-              {SOCIAL_LINKS.filter((s) =>
-                ['Instagram', 'LinkedIn', 'TikTok'].includes(s.name)
-              ).map((soc) => (
-                <li key={soc.name}>
-                  <a
-                    href={soc.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${soc.name} (${soc.handle})`}
-                    title={`${soc.name} · ${soc.handle}`}
-                  >
-                    <SocialIcon name={soc.name} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+        {/* Giant wordmark dissolving into the brand glow */}
+        <div className="fstage" aria-hidden="true">
+          <FooterGlow />
+          <div className="big">
+            <BrandWordmark color="var(--night)" viewBox="0.5 9 237 25" />
           </div>
+        </div>
 
+        <div className="wrap">
           <div className="fbar" data-reveal="section">
             <span>{t.footer.copyright}</span>
             <span className="flegal">

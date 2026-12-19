@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useSectionSettle } from './utils/useSectionSettle';
 import { ContactJarSection } from './components/ContactJarSection';
 import { CustomCursor } from './components/CustomCursor';
 import { DuskFooter } from './components/DuskFooter';
@@ -139,16 +140,23 @@ export default function App() {
   // Run first-visit loader animation cleanly
   useEffect(() => {
     if (loaderDone) return;
-    let pct = 0;
-    const timer = window.setInterval(() => {
-      pct = Math.min(100, pct + 18);
-      setLoaderPct(pct);
-      if (pct >= 100) {
-        window.clearInterval(timer);
-        window.setTimeout(() => setLoaderDone(true), 160);
-      }
-    }, 55);
-    return () => window.clearInterval(timer);
+    const start = performance.now();
+    let raf = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      const k = Math.min(1, Math.max(0, (now - start) / 950));
+      setLoaderPct(Math.round(100 * (k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2)));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else last = window.setTimeout(() => setLoaderDone(true), 180);
+    };
+    raf = requestAnimationFrame(tick);
+    // Background tabs get no frames: never leave the loader up
+    const guard = window.setTimeout(() => setLoaderDone(true), 3000);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(last);
+      window.clearTimeout(guard);
+    };
   }, [loaderDone]);
 
   // Sync <html lang>, document title, and SEO meta tags per route
@@ -279,6 +287,8 @@ export default function App() {
 
   useGlobalScrollReveal(`${currentPath}-${lang}-${view.type}`);
 
+  useSectionSettle(view.type === 'home');
+
   return (
     <>
       <SealDefs />
@@ -294,10 +304,16 @@ export default function App() {
           <div className="seal-wrap">
             <svg className="seal-spin" viewBox="0 0 100 100" style={{ color: '#ffffff24' }}>
               <path d={SEAL_PATH} fill="currentColor" />
+              <path
+                className="seal-progress"
+                d={SEAL_PATH}
+                pathLength={100}
+                style={{ strokeDashoffset: 100 - loaderPct, opacity: loaderPct ? 1 : 0 }}
+              />
             </svg>
             <BrandMark variant="white" className="w-[76px] h-auto relative z-10" />
           </div>
-          <div className="count">{String(loaderPct).padStart(2, '0')}%</div>
+          <div className="count">{loaderPct}%</div>
         </div>
       </div>
 
