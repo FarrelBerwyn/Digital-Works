@@ -4,8 +4,9 @@ import { sfx } from '../utils/sfx';
 
 /**
  * Curved, draggable reel of landscape project cards (inside of a cylinder).
- * Every card is a rounded quad recomputed per frame from its distance to the
- * centre. Only transforms and clip-paths change, so there is no layout work.
+ * Every card gets a perspective matrix per frame from its distance to the
+ * centre, so the screenshot and label lean with the curve. Only transforms
+ * change, so there is no layout work.
  * Cards with a website are links; a drag never counts as a click.
  */
 
@@ -47,40 +48,28 @@ const GROW_H = 64;
 const PITCH = 326;
 const PUSH = 0.072;
 const MAX_D = 1.45;
-// Fixed element box: large enough for the biggest visible quad
-const BOX_W = 450;
-const BOX_H = 360;
+// Size the cards are laid out at; the matrix maps this box onto the curve
+const BOX_W = 360;
+const BOX_H = 225;
 const SPEED = 46;
 
-// Alternate screenshots and name plates so two plates never sit side by side
-const shots = PARTNERS.filter((p) => p.image);
-const plates = PARTNERS.filter((p) => !p.image);
-const CARDS = shots.flatMap((p, i) => (plates[i] ? [p, plates[i]] : [p]));
+// Only partners with a screenshot. The set is repeated so it always spans more
+// than the visible width; the repeats are hidden from keyboard and readers.
+const SHOWN = PARTNERS.filter((p) => p.image);
+const CARDS = [...SHOWN, ...SHOWN];
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
-/** Rounded quad: left edge height hl, right edge height hr, centred on (cx, cy). */
-const quadPath = (cx: number, cy: number, w: number, hl: number, hr: number, r: number) => {
-  const p = [
-    [cx - w / 2, cy - hl / 2],
-    [cx + w / 2, cy - hr / 2],
-    [cx + w / 2, cy + hr / 2],
-    [cx - w / 2, cy + hl / 2],
-  ];
-  let d = '';
-  for (let i = 0; i < 4; i++) {
-    const [x, y] = p[i];
-    const [ax, ay] = p[(i + 3) % 4];
-    const [bx, by] = p[(i + 1) % 4];
-    const la = Math.hypot(ax - x, ay - y);
-    const lb = Math.hypot(bx - x, by - y);
-    const sx = x + ((ax - x) / la) * r;
-    const sy = y + ((ay - y) / la) * r;
-    const ex = x + ((bx - x) / lb) * r;
-    const ey = y + ((by - y) / lb) * r;
-    d += `${i ? 'L' : 'M'}${sx.toFixed(1)} ${sy.toFixed(1)}Q${x.toFixed(1)} ${y.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-  }
-  return `path("${d}Z")`;
+/**
+ * Perspective matrix taking a bw×bh box (origin at its centre) to an upright
+ * trapezoid: width w, left edge hl tall, right edge hr tall, centred at cx.
+ */
+const leanMatrix = (bw: number, bh: number, w: number, hl: number, hr: number, cx: number) => {
+  const k = (hl - hr) / (hl + hr);
+  const g = (2 * k) / bw;
+  const a = w / bw + cx * g;
+  const e = (2 * hl * hr) / ((hl + hr) * bh);
+  return `matrix3d(${a},0,0,${g},0,${e},0,0,0,0,1,0,${(w / 2) * k + cx},0,0,1)`;
 };
 
 export const PartnerReel: React.FC<PartnerReelProps> = ({ lang, onCta }) => {
@@ -98,7 +87,6 @@ export const PartnerReel: React.FC<PartnerReelProps> = ({ lang, onCta }) => {
     const period = N * PITCH;
 
     let W = 0;
-    let H = 0;
     let u = 1;
     let half = 706;
     let off = 0; // design units
@@ -132,15 +120,7 @@ export const PartnerReel: React.FC<PartnerReelProps> = ({ lang, onCta }) => {
         const hl = edge(x - w / 2);
         const hr = edge(x + w / 2);
         el.style.visibility = 'visible';
-        el.style.transform = `translate3d(${(W / 2 + (x - BOX_W / 2) * u).toFixed(2)}px,${(H / 2 - (BOX_H / 2) * u).toFixed(2)}px,0)`;
-        el.style.clipPath = quadPath((BOX_W / 2) * u, (BOX_H / 2) * u, w * u, hl * u, hr * u, 16 * u);
-        // cover-fit the 16:10 picture to the quad
-        const scale = Math.max(w / CARD_W, Math.max(hl, hr) / CARD_H);
-        const media = el.firstElementChild as HTMLElement;
-        media.style.transform = `translate(-50%,-50%) scale(${scale.toFixed(4)})`;
-        const cap = el.lastElementChild as HTMLElement;
-        cap.style.transform = `translate3d(${((BOX_W - w) / 2) * u}px,${((-BOX_H + Math.min(hl, hr)) / 2) * u}px,0)`;
-        cap.style.width = `${(w * u).toFixed(1)}px`;
+        el.style.transform = leanMatrix(BOX_W * u, BOX_H * u, w * u, hl * u, hr * u, x * u);
       }
     };
 
@@ -150,7 +130,6 @@ export const PartnerReel: React.FC<PartnerReelProps> = ({ lang, onCta }) => {
       u = phone ? W / 430 : Math.min(1.3, W / 1440);
       half = phone ? 480 : (W / u / 2) * 0.98;
       band.style.setProperty('--ru', `${u}px`);
-      H = band.clientHeight;
       layout();
     };
 
@@ -313,19 +292,11 @@ export const PartnerReel: React.FC<PartnerReelProps> = ({ lang, onCta }) => {
 
       <div className="reel-band" ref={bandRef}>
         {CARDS.map((p, i) => {
+          const repeat = i >= SHOWN.length;
           const inner = (
             <>
               <span className="reel-media">
-                {p.image ? (
-                  <img src={p.image} alt="" width={960} height={600} loading="lazy" decoding="async" draggable={false} />
-                ) : (
-                  <span className="reel-plate">
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
-                      <use href="#seal" />
-                    </svg>
-                    <b>{p.name}</b>
-                  </span>
-                )}
+                <img src={p.image} alt="" width={960} height={600} loading="lazy" decoding="async" draggable={false} />
               </span>
               <span className="reel-cap">
                 {p.url && (
@@ -335,7 +306,7 @@ export const PartnerReel: React.FC<PartnerReelProps> = ({ lang, onCta }) => {
                     </svg>
                   </i>
                 )}
-                {p.image && <em>{p.name}</em>}
+                <em>{p.name}</em>
               </span>
             </>
           );
@@ -344,20 +315,22 @@ export const PartnerReel: React.FC<PartnerReelProps> = ({ lang, onCta }) => {
           };
           return p.url ? (
             <a
-              key={p.name}
+              key={`${p.name}-${i}`}
+              aria-hidden={repeat || undefined}
               ref={set}
               className="reel-card"
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
               draggable={false}
+              tabIndex={repeat ? -1 : undefined}
               aria-label={`${p.name}: ${t.visit}`}
               onClick={() => sfx.play('plop')}
             >
               {inner}
             </a>
           ) : (
-            <div key={p.name} ref={set} className="reel-card">
+            <div key={`${p.name}-${i}`} aria-hidden={repeat || undefined} ref={set} className="reel-card">
               {inner}
             </div>
           );

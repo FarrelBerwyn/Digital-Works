@@ -6954,37 +6954,29 @@ html.reveal-ready .footer [data-reveal] { opacity: 1; transform: none; }
 }
 .reel-band.drag, .reel-band.drag .reel-card { cursor: grabbing; }
 .reel-card {
-  position: absolute; left: 0; top: 0; display: block; visibility: hidden;
-  width: calc(450 * var(--ru)); height: calc(360 * var(--ru));
-  background: var(--blue-deep); color: #fff; text-decoration: none; will-change: transform, clip-path;
+  position: absolute; left: 50%; top: 50%; display: block; visibility: hidden; overflow: hidden;
+  width: calc(360 * var(--ru)); height: calc(225 * var(--ru));
+  margin: calc(-112.5 * var(--ru)) 0 0 calc(-180 * var(--ru));
+  border-radius: calc(19 * var(--ru)); background: var(--blue-deep); color: #fff;
+  text-decoration: none; will-change: transform;
 }
 a.reel-card { cursor: pointer; }
-.reel-media {
-  position: absolute; left: 50%; top: 50%; display: block;
-  width: calc(301 * var(--ru)); height: calc(189 * var(--ru)); transform: translate(-50%, -50%);
-}
+.reel-media { position: absolute; inset: 0; display: block; }
 .reel-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .3s; }
 a.reel-card:hover img { filter: brightness(1.08); }
-.reel-plate {
-  width: 100%; height: 100%; display: grid; place-content: center; justify-items: center;
-  gap: calc(12 * var(--ru)); padding: calc(20 * var(--ru)); text-align: center;
-  background: linear-gradient(150deg, #2a85e6, #0d6cd7 55%, #0249a8);
-}
-.reel-plate svg { width: calc(30 * var(--ru)); height: calc(30 * var(--ru)); color: #a8d2fa; }
-.reel-plate b { font: 700 calc(24 * var(--ru))/1.12 var(--f-head); letter-spacing: -.01em; max-width: 9em; }
 .reel-cap {
   position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: calc(8 * var(--ru));
-  padding: calc(12 * var(--ru)); pointer-events: none;
+  padding: calc(15 * var(--ru)); pointer-events: none;
 }
 .reel-cap i {
-  display: grid; place-items: center; flex: none; width: calc(30 * var(--ru)); height: calc(30 * var(--ru));
+  display: grid; place-items: center; flex: none; width: calc(36 * var(--ru)); height: calc(36 * var(--ru));
   border-radius: 50%; background: var(--blue); transition: background .25s, color .25s;
 }
 .reel-cap i svg { width: 58%; }
 .reel-cap i path { stroke-width: 2.6; }
 a.reel-card:hover .reel-cap i { background: #fff; color: var(--blue); }
 .reel-cap em {
-  font: 600 max(12px, calc(14 * var(--ru)))/1 var(--f-body); padding: .6em .9em; border-radius: 999px;
+  font: 600 max(13px, calc(17 * var(--ru)))/1 var(--f-body); padding: .6em .9em; border-radius: 999px;
   background: #0b1630cc; white-space: nowrap;
 }
 a.reel-card:focus-visible { outline: none; }
