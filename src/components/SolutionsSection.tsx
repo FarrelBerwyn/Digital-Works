@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Lang, UI_COPY } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
 import { IkonArrowRight } from './SealDefs';
+import { TypedIntro } from './TypedIntro';
 import { WavePixels } from './WavePixels';
 
 
@@ -362,6 +363,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ lang, onSele
       >
         <div className="wrap sol-wrap">
           <div className="sol-head">
+            <TypedIntro text={t.hero.wipeSay} />
             <span className="purpose-lab">{t.solutions.kicker}</span>
             <h2 className="h-sec sol-title">
               {t.solutions.title}

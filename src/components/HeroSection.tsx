@@ -14,7 +14,7 @@ const HERO_ROTATE = {
 const ROTATE_HOLD_MS = 3800;
 
 const shoreEdgeOnly = (_x: number, y: number) => y < 640;
-import { IkonArrowDown, IkonExternal, SEAL_PATH } from './SealDefs';
+import { IkonExternal, SEAL_PATH } from './SealDefs';
 
 interface HeroSectionProps {
   lang: Lang;
@@ -58,10 +58,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
     return () => cancelAnimationFrame(raf);
   }, [ready]);
 
-  // Live writing/typing animation state when "Yuk, kenalan sama solusi kami" first appears
-  const [typedCount, setTypedCount] = useState(0);
-  const [writingActive, setWritingActive] = useState(false);
-
   // Hero scroll wipe progress
   useEffect(() => {
     const onScroll = () => {
@@ -97,35 +93,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
-  // Trigger writing animation once Sea Shore fills the screen; reset cleanly when scrolled back to top
-  useEffect(() => {
-    if (wipeProgress >= 0.28 && !writingActive) {
-      setWritingActive(true);
-      setTypedCount(0);
-    } else if (wipeProgress < 0.08 && writingActive) {
-      setWritingActive(false);
-      setTypedCount(0);
-    }
-  }, [wipeProgress, writingActive]);
-
-  useEffect(() => {
-    if (!writingActive) return;
-    const fullText = t.hero.wipeSay;
-    if (typedCount >= fullText.length) return;
-    const timer = window.setTimeout(() => {
-      setTypedCount((c) => Math.min(fullText.length, c + 1));
-    }, 28);
-    return () => window.clearTimeout(timer);
-  }, [writingActive, typedCount, t.hero.wipeSay]);
-
-  // Keep full string if language toggles mid-hold after writing completed
-  useEffect(() => {
-    if (writingActive && typedCount > 0) {
-      setTypedCount(t.hero.wipeSay.length);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
-
   // Scroll-scrubbed Sea Shore diagonal wave sweep (bottom-right -> top-left)
   const shoreRaw = wipeProgress <= 0.01 ? 0 : Math.min(1, (wipeProgress - 0.01) / 0.44);
   const shoreEase = 1 - Math.pow(1 - shoreRaw, 1.75);
@@ -139,18 +106,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
 
   const uDeep = Math.sin(wipeProgress * Math.PI * 1.6 + 1.0) * 85 + cursorShift.x * 10;
   const vDeep = vSweep + 88;
-
-  // Reveal writing caption as soon as wave enters solid blue, fade smoothly into centered #solusi
-  const wipeSayIn = wipeProgress < 0.28 ? 0 : Math.min(1, (wipeProgress - 0.28) / 0.14);
-  // Keep the caption visible; it glides up so #solusi can tuck in right below it.
-  const wipeSayOut = 1;
-  const wipeSayLift = Math.max(0, Math.min(1, (wipeProgress - 0.45) / 0.5));
-  const wipeSayOpacity = wipeSayIn * wipeSayOut;
-  const wipeSayScale = 0.92 + wipeSayOpacity * 0.08;
-
-  const fullText = t.hero.wipeSay;
-  const displayedText = fullText.slice(0, typedCount);
-  const isTyping = writingActive && typedCount < fullText.length;
 
   return (
     <div className="hero-pin-wrap" ref={wrapRef}>
@@ -303,24 +258,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
             reach={34}
             className="foam-deep"
           />
-
-          <div
-            className="wipe-say"
-            style={{
-              opacity: wipeSayOpacity,
-              transform: `translateY(calc(${((1 - wipeSayOpacity) * 16).toFixed(1)}px - ${(wipeSayLift * 30).toFixed(2)}svh)) scale(${wipeSayScale.toFixed(3)})`,
-            }}
-          >
-            <p className="wipe-write">
-              <span>{displayedText}</span>
-              {writingActive && (
-                <span className={`write-caret ${isTyping ? 'typing' : 'done'}`} aria-hidden="true" />
-              )}
-            </p>
-            <span className="wipe-arrow">
-              <IkonArrowDown />
-            </span>
-          </div>
         </div>
       </section>
     </div>

@@ -4,6 +4,7 @@ const SECTIONS =
   '.hero-pin-wrap, #solusi, #karya, .prs, .reel, #keunggulan, #proses-kerja, #faq, .dusk, .footer';
 
 /**
+ * Phones only; on larger screens scrolling is left alone.
  * Once scrolling has stopped, glide on to the next section edge in the direction
  * the visitor was moving. It never pulls back to where they came from and any
  * new input cancels it, so scrolling itself stays completely native.
@@ -12,6 +13,7 @@ export function useSectionSettle(active: boolean) {
   useEffect(() => {
     if (!active || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const phone = window.matchMedia('(max-width: 767px)');
     let timer = 0;
     let rest = window.scrollY;
     let held = false;
@@ -26,7 +28,7 @@ export function useSectionSettle(active: boolean) {
       }
       const move = y - rest;
       rest = y;
-      if (held || Math.abs(move) < 24) return;
+      if (!phone.matches || held || Math.abs(move) < 24) return;
       if (document.documentElement.classList.contains('scroll-lock')) return;
       if (document.activeElement?.matches('input, textarea, select')) return;
 
