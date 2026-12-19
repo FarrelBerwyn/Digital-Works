@@ -162,7 +162,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, ready = true, on
               <span className="l2">
                 <span className="sr-only">{t.hero.line2}</span>
                 <span aria-hidden="true">
-                  {HERO_ROTATE[lang].lead}{' '}
+                  <span className="hero-lead-word">{HERO_ROTATE[lang].lead}</span>{' '}
                   <span className="hero-rot">
                     {HERO_ROTATE[lang].phrases.map((ph, i) => (
                       <span

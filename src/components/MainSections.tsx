@@ -10,6 +10,7 @@ import {
 import { sfx } from '../utils/sfx';
 import { EcosystemSection } from './EcosystemSection';
 import { PrdScanner } from './PrdScanner';
+import { PartnerReel } from './PartnerReel';
 import { PixelHalo } from './PixelHalo';
 
 const HEAD_PIXELS = ['#0d6cd7', '#2a85e6', '#539de9', '#8cc2f5', '#cfe6ff'];
@@ -60,8 +61,9 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const processRef = useRef<HTMLElement>(null);
 
-  // Progress line ↔ scroll, both ways. The line fills while its track travels
-  // from 58% to 14% of the viewport; dragging the line scrolls the page to match.
+  // The line fills while its track travels from 58% to 14% of the viewport.
+  // Dragging, clicking a step or the arrow keys only move the line, never the
+  // page; the next page scroll hands control back to the scroll position.
   const trackRef = useRef<HTMLDivElement>(null);
   const [fill, setFill] = useState(0);
   const SYNC_START = 0.58;
@@ -84,18 +86,20 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
-  const scrollToFill = (f: number, behavior: ScrollBehavior = 'auto') => {
-    if (isMobileRef.current) {
-      // on phones the line is a plain slider: move it, never the page
-      setFill(f);
-      return;
-    }
-    const el = trackRef.current;
-    if (!el) return;
-    const vh = window.innerHeight;
-    const top = el.getBoundingClientRect().top;
-    const want = vh * SYNC_START - f * vh * (SYNC_START - SYNC_END);
-    window.scrollTo({ top: window.scrollY + (top - want), behavior });
+  const dragRef = useRef(false);
+  const manualRef = useRef(false);
+  const railRef = useRef<HTMLDivElement>(null);
+  const glideTimer = useRef(0);
+  // ease the line to its next position instead of jumping
+  const glide = () => {
+    railRef.current?.classList.add('glide');
+    window.clearTimeout(glideTimer.current);
+    glideTimer.current = window.setTimeout(() => railRef.current?.classList.remove('glide'), 380);
+  };
+  const moveTo = (f: number) => {
+    manualRef.current = true;
+    glide();
+    setFill(f);
   };
 
   useEffect(() => {
@@ -105,8 +109,14 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
       return;
     }
     const onScroll = () => {
+      if (dragRef.current) return;
       const f = fillFromScroll();
-      if (f !== null) setFill(f);
+      if (f === null) return;
+      if (manualRef.current) {
+        manualRef.current = false;
+        glide();
+      }
+      setFill(f);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -121,7 +131,6 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
     });
   }, [fill]);
 
-  const dragRef = useRef(false);
   const fillAtPointer = (clientX: number) => {
     const el = trackRef.current;
     if (!el) return 0;
@@ -132,15 +141,13 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
     dragRef.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     e.currentTarget.classList.add('dragging');
-    const f = fillAtPointer(e.clientX);
-    setFill(f);
-    scrollToFill(f);
+    manualRef.current = true;
+    setFill(fillAtPointer(e.clientX));
   };
   const onRailMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current) return;
-    const f = fillAtPointer(e.clientX);
-    setFill(f);
-    scrollToFill(f);
+    manualRef.current = true;
+    setFill(fillAtPointer(e.clientX));
   };
   const onRailUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current) return;
@@ -258,6 +265,12 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
         onCta={() => document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth' })}
       />
 
+      {/* Curved reel of project / partner websites */}
+      <PartnerReel
+        lang={lang}
+        onCta={() => document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth' })}
+      />
+
       {/* SECTION 5: KEUNGGULAN KAMI VISIBLE; SOLUSI DIGITAL ORBIT PRESERVED BUT HIDDEN */}
       <EcosystemSection lang={lang} showSolutionsOrbit={false} onNavigate={onNavigate} />
 
@@ -273,6 +286,7 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
           <div className="process-timeline">
             <div
               className="process-rail"
+              ref={railRef}
               role="slider"
               tabIndex={0}
               aria-label={t.process.kicker}
@@ -286,8 +300,8 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
               onPointerCancel={onRailUp}
               onKeyDown={(e) => {
                 const step = 1 / PROCESS_STEPS.length;
-                if (e.key === 'ArrowRight') scrollToFill(Math.min(1, fill + step), 'smooth');
-                if (e.key === 'ArrowLeft') scrollToFill(Math.max(0, fill - step), 'smooth');
+                if (e.key === 'ArrowRight') moveTo(Math.min(1, fill + step));
+                if (e.key === 'ArrowLeft') moveTo(Math.max(0, fill - step));
               }}
             >
               <div className="process-track" ref={trackRef}>
@@ -314,7 +328,7 @@ export const MainSections: React.FC<MainSectionsProps> = ({ lang, onNavigate }) 
                       className="process-step-btn"
                       aria-current={isActive ? 'step' : undefined}
                       onClick={() => {
-                        scrollToFill((idx + 0.5) / PROCESS_STEPS.length, 'smooth');
+                        moveTo((idx + 0.5) / PROCESS_STEPS.length);
                       }}
                     >
                       <div className="process-num-row">

@@ -93,6 +93,8 @@ export interface PartnerItem {
   name: string;
   note: Record<Lang, string>;
   url?: string;
+  /** 16:10 website screenshot for the project reel */
+  image?: string;
 }
 
 export interface FaqItem {
@@ -2234,10 +2236,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
 export const PARTNERS: PartnerItem[] = [
   {
     name: 'Dataktif',
+    url: 'https://farrelberwyn.github.io/Dataktif-Learn/',
+    image: '/assets/partners/dataktif.webp',
     note: { id: 'Partner ekosistem digital', en: 'Digital ecosystem partner' },
   },
   {
     name: 'Jasamall',
+    image: '/assets/partners/jasamall.webp',
     note: { id: 'Partner ekosistem digital', en: 'Digital ecosystem partner' },
   },
   {
@@ -2246,14 +2251,20 @@ export const PARTNERS: PartnerItem[] = [
   },
   {
     name: 'BikinVideo',
+    url: 'https://bikinvideo.com/',
+    image: '/assets/partners/bikinvideo.webp',
     note: { id: 'Partner ekosistem digital', en: 'Digital ecosystem partner' },
   },
   {
     name: 'Zanzirangi House',
+    url: 'https://zanzirangi-house.vercel.app/',
+    image: '/assets/partners/zanzirangi.webp',
     note: { id: 'Partner ekosistem digital', en: 'Digital ecosystem partner' },
   },
   {
     name: 'Senyuman',
+    url: 'https://farrelberwyn.github.io/Senyuman/',
+    image: '/assets/partners/senyuman.webp',
     note: { id: 'Partner ekosistem digital', en: 'Digital ecosystem partner' },
   },
   {

@@ -2,11 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Lang, UI_COPY } from '../data/fusionifyData';
 import { sfx } from '../utils/sfx';
 import { IkonArrowRight } from './SealDefs';
-import { PixelFoam } from './PixelFoam';
+import { WavePixels } from './WavePixels';
 
-const FOAM_LIGHT = ['#ffffff', '#f7fbff', '#e6f2ff', '#cfe6ff', '#a8d2fa', '#7fb9f2'];
-const FOAM_BLUE = ['#0d6cd7', '#2a85e6', '#539de9'];
-const waveEdgeOnly = (_x: number, y: number) => y < 100;
 
 interface SolutionsSectionProps {
   lang: Lang;
@@ -257,6 +254,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ lang, onSele
   const waveRef = useRef<HTMLDivElement>(null);
   const waveFrontRef = useRef<SVGSVGElement>(null);
   const waveFrontPathRef = useRef<SVGPathElement>(null);
+  const waveBackPathRef = useRef<SVGPathElement>(null);
   const boatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -420,6 +418,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ lang, onSele
             preserveAspectRatio="none"
           >
             <path
+              ref={waveBackPathRef}
               d="M0 44C110 44 175 72 285 72C395 72 465 18 590 18C715 18 790 64 910 64C1020 64 1110 26 1230 26C1330 26 1370 44 1440 44C1550 44 1615 72 1725 72C1835 72 1905 18 2030 18C2155 18 2230 64 2350 64C2460 64 2550 26 2670 26C2770 26 2810 44 2880 44L2880 118L0 118Z"
               fill="currentColor"
               stroke="none"
@@ -442,16 +441,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ lang, onSele
           </svg>
         </div>
 
-        <PixelFoam
-          pathRef={waveFrontPathRef}
-          edgeFilter={waveEdgeOnly}
-          palette={FOAM_LIGHT}
-          innerPalette={FOAM_BLUE}
-          reach={40}
-          innerReach={12}
-          drift={-45}
-          className="wave-foam"
-        />
+        <WavePixels frontRef={waveFrontPathRef} backRef={waveBackPathRef} />
 
         <div className="sail-boat" ref={boatRef}>
           <SailboatSvg />
